@@ -11,7 +11,8 @@ import {
   Stethoscope, 
   Sparkles, 
   Droplets, 
-  ChevronRight 
+  ChevronRight,
+  ArrowRight 
 } from "lucide-react";
 
 const generalConsultation = [
@@ -77,20 +78,20 @@ const skincareAesthetic = {
 };
 
 const ivDrips = [
-  { service: "Skin Glow", price: "R500" },
-  { service: "Skin Glow x4 (Monthly)", price: "R1,500" },
-  { service: "Skin Glow (Small)", price: "R250" },
-  { service: "Skin Lightening", price: "R600" },
-  { service: "Skin Lightening x4 (Monthly)", price: "R1,800" },
-  { service: "Skin Lightening (Small)", price: "R300" },
-  { service: "Anti-Aging", price: "R900" },
-  { service: "Anti-Inflammatory", price: "R800" },
-  { service: "Weight Loss", price: "R550" },
-  { service: "Detox", price: "R600" },
-  { service: "Immune Booster", price: "R800" },
-  { service: "Hangover Cure", price: "R700" },
-  { service: "Energy Booster", price: "R600" },
-  { service: "JetFuel", price: "R600" },
+  { service: "Skin Glow", price: "R500", description: "Radiant, healthy skin" },
+  { service: "Skin Glow x4 (Monthly)", price: "R1,500", description: "Monthly glow package" },
+  { service: "Skin Glow (Small)", price: "R250", description: "Quick glow boost" },
+  { service: "Skin Lightening", price: "R600", description: "Even skin tone" },
+  { service: "Skin Lightening x4 (Monthly)", price: "R1,800", description: "Monthly lightening" },
+  { service: "Skin Lightening (Small)", price: "R300", description: "Quick lightening" },
+  { service: "Anti-Aging", price: "R900", description: "Youthful vitality" },
+  { service: "Anti-Inflammatory", price: "R800", description: "Reduce inflammation" },
+  { service: "Weight Loss", price: "R550", description: "Metabolism boost" },
+  { service: "Detox", price: "R600", description: "Full body cleanse" },
+  { service: "Immune Booster", price: "R800", description: "Strengthen immunity" },
+  { service: "Hangover Cure", price: "R700", description: "Quick recovery" },
+  { service: "Energy Booster", price: "R600", description: "Instant energy" },
+  { service: "JetFuel", price: "R600", description: "Peak performance" },
 ];
 
 interface PriceRowProps {
@@ -101,12 +102,12 @@ interface PriceRowProps {
 
 function PriceRow({ service, price, note }: PriceRowProps) {
   return (
-    <div className="flex items-center justify-between py-3 border-b border-border last:border-0">
+    <div className="group flex items-center justify-between py-4 border-b border-border/50 last:border-0 hover:bg-muted/30 transition-colors px-2 -mx-2 rounded">
       <div>
-        <span className="text-foreground">{service}</span>
-        {note && <span className="block text-xs text-primary mt-0.5">{note}</span>}
+        <span className="text-foreground font-medium">{service}</span>
+        {note && <span className="block text-xs text-primary mt-1">{note}</span>}
       </div>
-      <span className="text-accent font-semibold text-lg">{price}</span>
+      <span className="text-accent font-bold text-lg">{price}</span>
     </div>
   );
 }
@@ -114,40 +115,80 @@ function PriceRow({ service, price, note }: PriceRowProps) {
 export default function PriceListPage() {
   return (
     <Layout>
-      {/* Hero */}
-      <section className="bg-primary-light py-16 md:py-24">
+      {/* Hero - Dark gradient with bold typography */}
+      <section className="relative bg-gradient-to-br from-primary-dark via-primary to-primary-dark overflow-hidden">
+        {/* Abstract gradient orbs */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute -top-1/2 -left-1/4 w-[600px] h-[600px] bg-accent/20 rounded-full blur-[120px]" />
+          <div className="absolute -bottom-1/2 -right-1/4 w-[500px] h-[500px] bg-primary-light/10 rounded-full blur-[100px]" />
+          <div className="absolute top-1/4 right-1/3 w-[300px] h-[300px] bg-accent/10 rounded-full blur-[80px]" />
+        </div>
+        
+        <div className="relative medical-container py-24 md:py-32 lg:py-40">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.1] mb-8">
+                Price<br />List
+              </h1>
+              <Link to="/book-appointment">
+                <Button size="lg" className="bg-accent hover:bg-accent-dark text-white text-base px-8 h-14 rounded-lg shadow-xl shadow-accent/30 transition-all hover:shadow-accent/50 hover:scale-105">
+                  BOOK APPOINTMENT
+                </Button>
+              </Link>
+            </div>
+            <div className="hidden lg:block">
+              <p className="text-white/80 text-lg leading-relaxed max-w-md">
+                Transparent pricing for all our medical services, treatments, and IV drip therapies. All prices are in South African Rand (ZAR) with no hidden fees.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Quick Nav */}
+      <section className="bg-background border-b border-border sticky top-16 z-40">
         <div className="medical-container">
-          <div className="max-w-3xl">
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
-              Price List
-            </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Transparent pricing for all our medical services, treatments, and therapies. All prices are in South African Rand (ZAR).
-            </p>
+          <div className="flex gap-2 md:gap-4 py-4 overflow-x-auto scrollbar-hide">
+            <a href="#general-consultation" className="flex items-center gap-2 px-4 py-2 rounded-full bg-secondary hover:bg-primary hover:text-white transition-colors whitespace-nowrap text-sm font-medium">
+              <Stethoscope className="h-4 w-4" />
+              General Consultation
+            </a>
+            <a href="#skincare" className="flex items-center gap-2 px-4 py-2 rounded-full bg-secondary hover:bg-primary hover:text-white transition-colors whitespace-nowrap text-sm font-medium">
+              <Sparkles className="h-4 w-4" />
+              Skincare & Aesthetic
+            </a>
+            <a href="#iv-drips" className="flex items-center gap-2 px-4 py-2 rounded-full bg-secondary hover:bg-primary hover:text-white transition-colors whitespace-nowrap text-sm font-medium">
+              <Droplets className="h-4 w-4" />
+              IV Drip Clinic
+            </a>
           </div>
         </div>
       </section>
 
       {/* General Consultation */}
-      <section id="general-consultation" className="section-padding bg-background scroll-mt-24">
+      <section id="general-consultation" className="py-20 md:py-28 bg-background scroll-mt-32">
         <div className="medical-container">
-          <div className="flex items-center gap-4 mb-8">
-            <div className="w-12 h-12 rounded-lg bg-primary-light flex items-center justify-center">
-              <Stethoscope className="h-6 w-6 text-primary" />
+          <div className="mb-12">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
+              <Stethoscope className="h-4 w-4" />
+              Medical Services
             </div>
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground">
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
               General Consultation
             </h2>
+            <p className="text-muted-foreground text-lg max-w-2xl">
+              Professional medical consultations and treatments by qualified healthcare practitioners.
+            </p>
           </div>
 
-          <div className="bg-card rounded-xl border border-border p-6 md:p-8">
-            <div className="grid md:grid-cols-2 gap-x-12">
-              <div>
+          <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden">
+            <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-border">
+              <div className="p-6 md:p-8">
                 {generalConsultation.slice(0, Math.ceil(generalConsultation.length / 2)).map((item) => (
                   <PriceRow key={item.service} {...item} />
                 ))}
               </div>
-              <div>
+              <div className="p-6 md:p-8">
                 {generalConsultation.slice(Math.ceil(generalConsultation.length / 2)).map((item) => (
                   <PriceRow key={item.service} {...item} />
                 ))}
@@ -158,78 +199,100 @@ export default function PriceListPage() {
       </section>
 
       {/* Skincare & Aesthetic */}
-      <section id="skincare" className="section-padding bg-secondary scroll-mt-24">
+      <section id="skincare" className="py-20 md:py-28 bg-secondary/50 scroll-mt-32">
         <div className="medical-container">
-          <div className="flex items-center gap-4 mb-8">
-            <div className="w-12 h-12 rounded-lg bg-primary-light flex items-center justify-center">
-              <Sparkles className="h-6 w-6 text-primary" />
+          <div className="mb-12">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
+              <Sparkles className="h-4 w-4" />
+              Beauty & Wellness
             </div>
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground">
-              Skincare & Aesthetic Treatments
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+              Skincare & Aesthetic
             </h2>
+            <p className="text-muted-foreground text-lg max-w-2xl">
+              Advanced skincare treatments and aesthetic procedures for radiant, youthful skin.
+            </p>
           </div>
 
-          <Accordion type="multiple" className="space-y-4" defaultValue={["facial-combos", "chemical-peels"]}>
-            <AccordionItem value="facial-combos" className="bg-card rounded-xl border border-border overflow-hidden">
-              <AccordionTrigger className="px-6 py-4 text-lg font-semibold hover:no-underline">
-                Facial Combos (6 Treatments Over 6 Months)
+          <Accordion type="multiple" className="space-y-3" defaultValue={["facial-combos", "chemical-peels"]}>
+            <AccordionItem value="facial-combos" className="bg-card rounded-xl border border-border overflow-hidden shadow-sm">
+              <AccordionTrigger className="px-6 py-5 text-lg font-semibold hover:no-underline hover:bg-muted/30 transition-colors">
+                <div className="flex items-center gap-3">
+                  <span className="w-2 h-2 rounded-full bg-accent" />
+                  Facial Combos (6 Treatments Over 6 Months)
+                </div>
               </AccordionTrigger>
-              <AccordionContent className="px-6 pb-4">
+              <AccordionContent className="px-6 pb-6 pt-2">
                 {skincareAesthetic.facialCombos.map((item) => (
                   <PriceRow key={item.service} {...item} />
                 ))}
               </AccordionContent>
             </AccordionItem>
 
-            <AccordionItem value="cavitation-packages" className="bg-card rounded-xl border border-border overflow-hidden">
-              <AccordionTrigger className="px-6 py-4 text-lg font-semibold hover:no-underline">
-                Cavitation Packages
+            <AccordionItem value="cavitation-packages" className="bg-card rounded-xl border border-border overflow-hidden shadow-sm">
+              <AccordionTrigger className="px-6 py-5 text-lg font-semibold hover:no-underline hover:bg-muted/30 transition-colors">
+                <div className="flex items-center gap-3">
+                  <span className="w-2 h-2 rounded-full bg-accent" />
+                  Cavitation Packages
+                </div>
               </AccordionTrigger>
-              <AccordionContent className="px-6 pb-4">
+              <AccordionContent className="px-6 pb-6 pt-2">
                 {skincareAesthetic.cavitationPackages.map((item) => (
                   <PriceRow key={item.service} {...item} />
                 ))}
               </AccordionContent>
             </AccordionItem>
 
-            <AccordionItem value="same-day" className="bg-card rounded-xl border border-border overflow-hidden">
-              <AccordionTrigger className="px-6 py-4 text-lg font-semibold hover:no-underline">
-                Same Day Treatments
+            <AccordionItem value="same-day" className="bg-card rounded-xl border border-border overflow-hidden shadow-sm">
+              <AccordionTrigger className="px-6 py-5 text-lg font-semibold hover:no-underline hover:bg-muted/30 transition-colors">
+                <div className="flex items-center gap-3">
+                  <span className="w-2 h-2 rounded-full bg-accent" />
+                  Same Day Treatments
+                </div>
               </AccordionTrigger>
-              <AccordionContent className="px-6 pb-4">
+              <AccordionContent className="px-6 pb-6 pt-2">
                 {skincareAesthetic.sameDayTreatments.map((item) => (
                   <PriceRow key={item.service} {...item} />
                 ))}
               </AccordionContent>
             </AccordionItem>
 
-            <AccordionItem value="chemical-peels" className="bg-card rounded-xl border border-border overflow-hidden">
-              <AccordionTrigger className="px-6 py-4 text-lg font-semibold hover:no-underline">
-                Chemical Peels
+            <AccordionItem value="chemical-peels" className="bg-card rounded-xl border border-border overflow-hidden shadow-sm">
+              <AccordionTrigger className="px-6 py-5 text-lg font-semibold hover:no-underline hover:bg-muted/30 transition-colors">
+                <div className="flex items-center gap-3">
+                  <span className="w-2 h-2 rounded-full bg-accent" />
+                  Chemical Peels
+                </div>
               </AccordionTrigger>
-              <AccordionContent className="px-6 pb-4">
+              <AccordionContent className="px-6 pb-6 pt-2">
                 {skincareAesthetic.chemicalPeels.map((item) => (
                   <PriceRow key={item.service} {...item} />
                 ))}
               </AccordionContent>
             </AccordionItem>
 
-            <AccordionItem value="facials" className="bg-card rounded-xl border border-border overflow-hidden">
-              <AccordionTrigger className="px-6 py-4 text-lg font-semibold hover:no-underline">
-                Facials & Treatments
+            <AccordionItem value="facials" className="bg-card rounded-xl border border-border overflow-hidden shadow-sm">
+              <AccordionTrigger className="px-6 py-5 text-lg font-semibold hover:no-underline hover:bg-muted/30 transition-colors">
+                <div className="flex items-center gap-3">
+                  <span className="w-2 h-2 rounded-full bg-accent" />
+                  Facials & Treatments
+                </div>
               </AccordionTrigger>
-              <AccordionContent className="px-6 pb-4">
+              <AccordionContent className="px-6 pb-6 pt-2">
                 {skincareAesthetic.facialsTreatments.map((item) => (
                   <PriceRow key={item.service} {...item} />
                 ))}
               </AccordionContent>
             </AccordionItem>
 
-            <AccordionItem value="body" className="bg-card rounded-xl border border-border overflow-hidden">
-              <AccordionTrigger className="px-6 py-4 text-lg font-semibold hover:no-underline">
-                Body Treatments
+            <AccordionItem value="body" className="bg-card rounded-xl border border-border overflow-hidden shadow-sm">
+              <AccordionTrigger className="px-6 py-5 text-lg font-semibold hover:no-underline hover:bg-muted/30 transition-colors">
+                <div className="flex items-center gap-3">
+                  <span className="w-2 h-2 rounded-full bg-accent" />
+                  Body Treatments
+                </div>
               </AccordionTrigger>
-              <AccordionContent className="px-6 pb-4">
+              <AccordionContent className="px-6 pb-6 pt-2">
                 {skincareAesthetic.bodyTreatments.map((item) => (
                   <PriceRow key={item.service} {...item} />
                 ))}
@@ -240,65 +303,75 @@ export default function PriceListPage() {
       </section>
 
       {/* IV Drip Clinic */}
-      <section id="iv-drips" className="section-padding bg-background scroll-mt-24">
+      <section id="iv-drips" className="py-20 md:py-28 bg-background scroll-mt-32">
         <div className="medical-container">
-          <div className="flex items-center gap-4 mb-8">
-            <div className="w-12 h-12 rounded-lg bg-primary-light flex items-center justify-center">
-              <Droplets className="h-6 w-6 text-primary" />
+          <div className="mb-12">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
+              <Droplets className="h-4 w-4" />
+              IV Therapy
             </div>
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground">
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
               IV Drip Clinic
             </h2>
+            <p className="text-muted-foreground text-lg max-w-2xl">
+              Premium IV therapy treatments administered by trained healthcare professionals for optimal wellness.
+            </p>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {ivDrips.map((drip) => (
               <div
                 key={drip.service}
-                className="bg-card rounded-xl border border-border p-5 hover:border-primary transition-colors duration-300"
+                className="group bg-card rounded-xl border border-border p-6 hover:border-primary hover:shadow-lg hover:shadow-primary/5 transition-all duration-300"
               >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex-1">
-                    <Droplets className="h-5 w-5 text-primary mb-2" />
-                    <h3 className="font-medium text-foreground">{drip.service}</h3>
-                  </div>
-                  <span className="text-xl font-bold text-accent whitespace-nowrap">{drip.price}</span>
+                <Droplets className="h-8 w-8 text-primary mb-4 group-hover:scale-110 transition-transform" />
+                <h3 className="font-semibold text-foreground text-lg mb-1">{drip.service}</h3>
+                <p className="text-sm text-muted-foreground mb-4">{drip.description}</p>
+                <div className="flex items-center justify-between">
+                  <span className="text-2xl font-bold text-accent">{drip.price}</span>
+                  <Link to="/book-appointment">
+                    <Button size="sm" variant="ghost" className="text-primary hover:bg-primary hover:text-white rounded-full px-4">
+                      Book <ArrowRight className="ml-1 h-4 w-4" />
+                    </Button>
+                  </Link>
                 </div>
-                <Link to="/book-appointment" className="block mt-4">
-                  <Button size="sm" variant="outline" className="w-full border-primary text-primary hover:bg-primary hover:text-primary-foreground">
-                    Book Now
-                  </Button>
-                </Link>
               </div>
             ))}
           </div>
 
-          <div className="mt-8 text-center">
+          <div className="mt-12 text-center">
             <Link to="/iv-drip-clinic">
-              <Button className="bg-primary hover:bg-primary-dark text-primary-foreground">
+              <Button variant="outline" size="lg" className="border-primary text-primary hover:bg-primary hover:text-white rounded-full px-8">
                 View Full IV Drip Menu
-                <ChevronRight className="ml-2 h-4 w-4" />
+                <ChevronRight className="ml-2 h-5 w-5" />
               </Button>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="section-padding bg-primary">
-        <div className="medical-container text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-primary-foreground mb-4">
-            Ready to Book Your Appointment?
-          </h2>
-          <p className="text-lg text-primary-foreground/80 max-w-2xl mx-auto mb-8">
-            Our professional healthcare team is ready to assist you. Book your appointment today.
-          </p>
-          <Link to="/book-appointment">
-            <Button size="lg" className="bg-accent hover:bg-accent-dark text-accent-foreground text-lg px-8 h-14">
-              Book Appointment
-              <ChevronRight className="ml-2 h-5 w-5" />
-            </Button>
-          </Link>
+      {/* CTA - Bold gradient */}
+      <section className="relative bg-gradient-to-br from-primary-dark via-primary to-primary overflow-hidden">
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute -bottom-1/2 -left-1/4 w-[500px] h-[500px] bg-accent/20 rounded-full blur-[100px]" />
+          <div className="absolute -top-1/2 -right-1/4 w-[400px] h-[400px] bg-white/5 rounded-full blur-[80px]" />
+        </div>
+        
+        <div className="relative medical-container py-20 md:py-28">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
+              Ready to Book?
+            </h2>
+            <p className="text-lg md:text-xl text-white/80 max-w-xl mx-auto mb-10">
+              Our professional healthcare team is ready to assist you. Book your appointment today.
+            </p>
+            <Link to="/book-appointment">
+              <Button size="lg" className="bg-accent hover:bg-accent-dark text-white text-lg px-10 h-16 rounded-lg shadow-xl shadow-accent/30 transition-all hover:shadow-accent/50 hover:scale-105">
+                BOOK APPOINTMENT
+                <ArrowRight className="ml-3 h-5 w-5" />
+              </Button>
+            </Link>
+          </div>
         </div>
       </section>
     </Layout>
