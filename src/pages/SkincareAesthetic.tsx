@@ -7,6 +7,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import skincareVideo from "@/assets/skincare-video.mp4";
 
 const skincareCategories = [
   {
@@ -79,8 +80,29 @@ export default function SkincareAestheticPage() {
         </div>
       </section>
 
-      {/* What We Offer */}
+      {/* Video Section */}
       <section className="py-12 md:py-16 bg-background">
+        <div className="medical-container">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-2xl font-semibold text-foreground mb-6 text-center">
+              See Our Treatments
+            </h2>
+            <div className="rounded-lg overflow-hidden shadow-lg">
+              <video 
+                controls 
+                className="w-full h-auto"
+                poster=""
+              >
+                <source src={skincareVideo} type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* What We Offer */}
+      <section className="py-12 md:py-16 bg-secondary">
         <div className="medical-container">
           <div className="max-w-3xl">
             <h2 className="text-2xl font-semibold text-foreground mb-6">
@@ -99,7 +121,7 @@ export default function SkincareAestheticPage() {
       </section>
 
       {/* Treatments with Prices */}
-      <section className="py-12 md:py-16 bg-secondary">
+      <section className="py-12 md:py-16 bg-background">
         <div className="medical-container">
           <h2 className="text-2xl font-semibold text-foreground mb-8">
             Treatments & Prices
