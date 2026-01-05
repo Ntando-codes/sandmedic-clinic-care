@@ -18,7 +18,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { format } from "date-fns";
-import { Calendar as CalendarIcon, Shield, Clock, ChevronRight, CheckCircle } from "lucide-react";
+import { Calendar as CalendarIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "@/hooks/use-toast";
 
@@ -26,57 +26,50 @@ const serviceCategories = [
   {
     label: "General Consultation",
     services: [
-      "Adult Consultation & Medication",
-      "Child Consultation & Medication",
-      "Review / Follow-up",
+      "Adult Consultation",
+      "Child Consultation",
+      "Follow-up Visit",
       "Antenatal Care",
       "Family Planning",
       "STI Treatment",
-      "HIV Test & Counselling",
+      "HIV Test",
       "Wound Care",
-      "Other Medical Consultation",
+      "Other",
     ],
   },
   {
     label: "IV Drip Therapy",
     services: [
-      "Skin Glow Drip",
-      "Skin Lightening Drip",
-      "Anti-Aging Drip",
-      "Anti-Inflammatory Drip",
-      "Weight Loss Drip",
-      "Detox Drip",
-      "Immune Booster Drip",
-      "Hangover Cure Drip",
-      "Energy Booster Drip",
-      "JetFuel Drip",
+      "Skin Glow",
+      "Skin Lightening",
+      "Anti-Aging",
+      "Weight Loss",
+      "Detox",
+      "Immune Booster",
+      "Hangover Cure",
+      "Energy Booster",
+      "JetFuel",
     ],
   },
   {
-    label: "Skincare & Aesthetics",
+    label: "Skincare & Aesthetic",
     services: [
       "Chemical Peel",
       "Microneedling",
-      "RF Facial",
       "Deep Cleanse Facial",
+      "RF Facial",
       "Dermaplaning",
       "Cavitation",
-      "Body Treatment",
+      "Massage",
+      "Other",
     ],
   },
 ];
 
 const timeSlots = [
   "08:00", "08:30", "09:00", "09:30", "10:00", "10:30",
-  "11:00", "11:30", "12:00", "12:30", "14:00", "14:30",
-  "15:00", "15:30", "16:00", "16:30", "17:00", "17:30",
-];
-
-const reassurances = [
-  "Administered by qualified healthcare professionals",
-  "Strict safety and hygiene protocols",
-  "Medical-grade equipment and sterile environment",
-  "Personalized care and attention",
+  "11:00", "11:30", "12:00", "14:00", "14:30",
+  "15:00", "15:30", "16:00", "16:30", "17:00",
 ];
 
 export default function BookAppointmentPage() {
@@ -87,7 +80,6 @@ export default function BookAppointmentPage() {
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
-    email: "",
     phone: "",
     notes: "",
   });
@@ -101,63 +93,55 @@ export default function BookAppointmentPage() {
     
     if (!date || !selectedService || !selectedTime || !formData.firstName || !formData.phone) {
       toast({
-        title: "Please complete all required fields",
-        description: "Make sure to select a date, time, service, and fill in your contact details.",
+        title: "Please fill in all required fields",
+        description: "We need your name, phone, date, time, and service to book.",
         variant: "destructive",
       });
       return;
     }
 
     toast({
-      title: "Appointment Request Submitted",
-      description: `We'll confirm your ${selectedService} appointment for ${format(date, "PPP")} at ${selectedTime}.`,
+      title: "Appointment Request Sent",
+      description: `We'll call you to confirm your ${selectedService} appointment for ${format(date, "PPP")} at ${selectedTime}.`,
     });
   };
 
   return (
     <Layout>
       {/* Hero */}
-      <section className="bg-primary-light py-16 md:py-20">
+      <section className="bg-secondary py-12 md:py-16">
         <div className="medical-container">
-          <div className="max-w-3xl">
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
-              Book Your Appointment
+          <div className="max-w-2xl">
+            <h1 className="text-3xl md:text-4xl font-semibold text-foreground mb-4">
+              Book an Appointment
             </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-              Schedule your visit with SandMedic Healthcare. Complete the form below and our team will confirm your appointment.
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              Fill in the form below. We will call you to confirm your booking.
             </p>
-            <div className="grid sm:grid-cols-2 gap-4">
-              {reassurances.map((item) => (
-                <div key={item} className="flex items-center gap-3 text-foreground">
-                  <CheckCircle className="h-5 w-5 text-primary flex-shrink-0" />
-                  <span className="text-sm">{item}</span>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </section>
 
       {/* Booking Form */}
-      <section className="section-padding bg-background">
+      <section className="py-12 md:py-16 bg-background">
         <div className="medical-container">
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-2xl">
             <form onSubmit={handleSubmit} className="space-y-8">
+              
               {/* Service Selection */}
-              <div className="bg-card rounded-xl border border-border p-6 md:p-8">
-                <h2 className="text-xl font-semibold text-foreground mb-6 flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-bold">1</span>
-                  Select Your Service
+              <div className="space-y-4">
+                <h2 className="text-xl font-semibold text-foreground">
+                  1. Choose a Service
                 </h2>
-                <div className="grid md:grid-cols-2 gap-6">
+                <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="category">Service Category *</Label>
+                    <Label htmlFor="category">Service Type *</Label>
                     <Select value={selectedCategory} onValueChange={(value) => {
                       setSelectedCategory(value);
                       setSelectedService("");
                     }}>
-                      <SelectTrigger id="category">
-                        <SelectValue placeholder="Select category" />
+                      <SelectTrigger id="category" className="h-12">
+                        <SelectValue placeholder="Select type" />
                       </SelectTrigger>
                       <SelectContent>
                         {serviceCategories.map((cat) => (
@@ -169,14 +153,14 @@ export default function BookAppointmentPage() {
                     </Select>
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="service">Specific Service *</Label>
+                    <Label htmlFor="service">Service *</Label>
                     <Select 
                       value={selectedService} 
                       onValueChange={setSelectedService}
                       disabled={!selectedCategory}
                     >
-                      <SelectTrigger id="service">
-                        <SelectValue placeholder={selectedCategory ? "Select service" : "Select category first"} />
+                      <SelectTrigger id="service" className="h-12">
+                        <SelectValue placeholder={selectedCategory ? "Select service" : "Select type first"} />
                       </SelectTrigger>
                       <SelectContent>
                         {availableServices.map((service) => (
@@ -190,21 +174,20 @@ export default function BookAppointmentPage() {
                 </div>
               </div>
 
-              {/* Date & Time Selection */}
-              <div className="bg-card rounded-xl border border-border p-6 md:p-8">
-                <h2 className="text-xl font-semibold text-foreground mb-6 flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-bold">2</span>
-                  Choose Date & Time
+              {/* Date & Time */}
+              <div className="space-y-4">
+                <h2 className="text-xl font-semibold text-foreground">
+                  2. Pick a Date & Time
                 </h2>
-                <div className="grid md:grid-cols-2 gap-6">
+                <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label>Preferred Date *</Label>
+                    <Label>Date *</Label>
                     <Popover>
                       <PopoverTrigger asChild>
                         <Button
                           variant="outline"
                           className={cn(
-                            "w-full justify-start text-left font-normal",
+                            "w-full h-12 justify-start text-left font-normal",
                             !date && "text-muted-foreground"
                           )}
                         >
@@ -225,9 +208,9 @@ export default function BookAppointmentPage() {
                     </Popover>
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="time">Preferred Time *</Label>
+                    <Label htmlFor="time">Time *</Label>
                     <Select value={selectedTime} onValueChange={setSelectedTime}>
-                      <SelectTrigger id="time">
+                      <SelectTrigger id="time" className="h-12">
                         <SelectValue placeholder="Select time" />
                       </SelectTrigger>
                       <SelectContent>
@@ -243,19 +226,19 @@ export default function BookAppointmentPage() {
               </div>
 
               {/* Contact Details */}
-              <div className="bg-card rounded-xl border border-border p-6 md:p-8">
-                <h2 className="text-xl font-semibold text-foreground mb-6 flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-bold">3</span>
-                  Your Contact Details
+              <div className="space-y-4">
+                <h2 className="text-xl font-semibold text-foreground">
+                  3. Your Details
                 </h2>
-                <div className="grid md:grid-cols-2 gap-6">
+                <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="firstName">First Name *</Label>
                     <Input
                       id="firstName"
                       value={formData.firstName}
                       onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                      placeholder="Enter your first name"
+                      placeholder="Your first name"
+                      className="h-12"
                       required
                     />
                   </div>
@@ -265,55 +248,46 @@ export default function BookAppointmentPage() {
                       id="lastName"
                       value={formData.lastName}
                       onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                      placeholder="Enter your last name"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="phone">Phone Number *</Label>
-                    <Input
-                      id="phone"
-                      type="tel"
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="e.g., 067 818 4734"
-                      required
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="email">Email Address</Label>
-                    <Input
-                      id="email"
-                      type="email"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="your@email.com"
+                      placeholder="Your last name"
+                      className="h-12"
                     />
                   </div>
                 </div>
-                <div className="mt-6 space-y-2">
-                  <Label htmlFor="notes">Additional Notes (Optional)</Label>
+                <div className="space-y-2">
+                  <Label htmlFor="phone">Phone Number *</Label>
+                  <Input
+                    id="phone"
+                    type="tel"
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    placeholder="e.g. 067 818 4734"
+                    className="h-12"
+                    required
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="notes">Notes (optional)</Label>
                   <Textarea
                     id="notes"
                     value={formData.notes}
                     onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                    placeholder="Any additional information or special requests..."
+                    placeholder="Anything else we should know?"
                     rows={4}
                   />
                 </div>
               </div>
 
               {/* Submit */}
-              <div className="flex flex-col items-center gap-4">
+              <div>
                 <Button 
                   type="submit" 
                   size="lg" 
-                  className="bg-accent hover:bg-accent-dark text-accent-foreground text-lg px-12 h-14"
+                  className="w-full sm:w-auto bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-12 h-14"
                 >
-                  Submit Appointment Request
-                  <ChevronRight className="ml-2 h-5 w-5" />
+                  Submit Booking Request
                 </Button>
-                <p className="text-sm text-muted-foreground text-center">
-                  We will contact you to confirm your appointment within 24 hours.
+                <p className="mt-4 text-sm text-muted-foreground">
+                  We will call you within 24 hours to confirm.
                 </p>
               </div>
             </form>
@@ -321,19 +295,16 @@ export default function BookAppointmentPage() {
         </div>
       </section>
 
-      {/* Safety Notice */}
-      <section className="py-12 bg-primary-light">
+      {/* Note */}
+      <section className="py-10 bg-secondary border-t border-border">
         <div className="medical-container">
-          <div className="flex items-start gap-4 max-w-3xl mx-auto">
-            <Shield className="h-8 w-8 text-primary flex-shrink-0 mt-1" />
-            <div>
-              <h3 className="text-lg font-semibold text-foreground mb-2">
-                Your Safety & Privacy
-              </h3>
-              <p className="text-muted-foreground leading-relaxed">
-                Your personal information is handled with strict confidentiality. All medical services are performed by qualified healthcare professionals following rigorous safety and hygiene protocols.
-              </p>
-            </div>
+          <div className="max-w-2xl">
+            <h3 className="text-lg font-medium text-foreground mb-2">
+              Your Information is Private
+            </h3>
+            <p className="text-muted-foreground">
+              We keep your details safe and confidential. All services are provided by trained healthcare staff.
+            </p>
           </div>
         </div>
       </section>

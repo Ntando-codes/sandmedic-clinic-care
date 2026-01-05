@@ -6,10 +6,10 @@ import logo from "@/assets/healthcare-logo.jpeg";
 
 const navItems = [
   { label: "Home", href: "/" },
-  { label: "Services", href: "/services" },
+  { label: "General Consultation", href: "/general-consultation" },
+  { label: "Skincare & Aesthetic", href: "/skincare-aesthetic" },
   { label: "IV Drip Clinic", href: "/iv-drip-clinic" },
   { label: "Price List", href: "/price-list" },
-  { label: "Contact", href: "/contact" },
 ];
 
 export function Navbar() {
@@ -26,7 +26,7 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-6">
             {navItems.map((item) => (
               <Link
                 key={item.href}
@@ -42,18 +42,14 @@ export function Navbar() {
             ))}
           </div>
 
-          {/* Desktop CTAs */}
+          {/* Desktop CTA */}
           <div className="hidden lg:flex items-center gap-3">
-            <Button
-              variant="outline"
-              size="sm"
-              disabled
-              className="opacity-60 cursor-not-allowed border-primary text-primary"
-            >
-              Dashboard (Coming Soon)
-            </Button>
+            <a href="tel:0678184734" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary">
+              <Phone className="h-4 w-4" />
+              067 818 4734
+            </a>
             <Link to="/book-appointment">
-              <Button size="sm" className="bg-accent hover:bg-accent-dark text-accent-foreground">
+              <Button className="bg-accent hover:bg-accent/90 text-accent-foreground">
                 Book Appointment
               </Button>
             </Link>
@@ -78,7 +74,7 @@ export function Navbar() {
                   key={item.href}
                   to={item.href}
                   onClick={() => setIsOpen(false)}
-                  className={`text-sm font-medium py-2 transition-colors hover:text-primary ${
+                  className={`text-base font-medium py-2 transition-colors hover:text-primary ${
                     location.pathname === item.href
                       ? "text-primary"
                       : "text-foreground"
@@ -88,15 +84,12 @@ export function Navbar() {
                 </Link>
               ))}
               <div className="flex flex-col gap-3 pt-4 border-t border-border">
-                <Button
-                  variant="outline"
-                  disabled
-                  className="opacity-60 cursor-not-allowed border-primary text-primary"
-                >
-                  Dashboard (Coming Soon)
-                </Button>
+                <a href="tel:0678184734" className="flex items-center gap-2 text-base text-foreground">
+                  <Phone className="h-5 w-5 text-primary" />
+                  067 818 4734
+                </a>
                 <Link to="/book-appointment" onClick={() => setIsOpen(false)}>
-                  <Button className="w-full bg-accent hover:bg-accent-dark text-accent-foreground">
+                  <Button className="w-full bg-accent hover:bg-accent/90 text-accent-foreground text-base py-6">
                     Book Appointment
                   </Button>
                 </Link>
