@@ -34,41 +34,31 @@ export default function GeneralConsultationPage() {
   return (
     <Layout>
       {/* Hero */}
-      <section className="bg-secondary py-12 md:py-16">
-        <div className="medical-container">
-          <div className="grid md:grid-cols-2 gap-10 items-center">
-            <div className="max-w-xl">
-              <h1 className="text-3xl md:text-4xl font-semibold text-foreground mb-4">
-                General Consultation
-              </h1>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                We offer medical consultations for adults and children. Our nurses and doctors are here to help with check-ups, tests, and treatments.
-              </p>
-            </div>
-            <div className="hidden md:block">
-              <img 
-                src={doctorChild} 
-                alt="Doctor with child patient" 
-                className="rounded-lg shadow-lg w-full h-80 object-cover"
-              />
-            </div>
-          </div>
+      <section 
+        className="hero-section"
+        style={{
+          backgroundImage: `url(${doctorChild})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="hero-overlay" />
+        <div className="hero-content">
+          <h1 className="hero-title">
+            General Consultation
+          </h1>
+          <p className="hero-subtitle">
+            Professional medical consultations for adults and children.
+          </p>
         </div>
       </section>
 
       {/* What We Offer */}
-      <section className="py-12 md:py-16 bg-background">
+      <section className="py-16 md:py-24 bg-background">
         <div className="medical-container">
-          <div className="grid md:grid-cols-2 gap-10 items-center">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <img 
-                src={nursePatient} 
-                alt="Nurse caring for patient" 
-                className="rounded-lg shadow-lg w-full h-80 object-cover"
-              />
-            </div>
-            <div className="max-w-xl">
-              <h2 className="text-2xl font-semibold text-foreground mb-6">
+              <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-6">
                 What We Offer
               </h2>
               <ul className="space-y-3 text-muted-foreground mb-8">
@@ -80,19 +70,31 @@ export default function GeneralConsultationPage() {
                 <li>• Wound care and minor procedures</li>
                 <li>• Immunizations</li>
               </ul>
+              <Link to="/book-appointment">
+                <Button className="bg-accent hover:bg-accent/90 text-accent-foreground">
+                  Book Consultation
+                </Button>
+              </Link>
+            </div>
+            <div>
+              <img 
+                src={nursePatient} 
+                alt="Caring for patients" 
+                className="rounded-lg shadow-lg w-full h-auto object-cover"
+              />
             </div>
           </div>
         </div>
       </section>
 
       {/* Price List */}
-      <section className="py-12 md:py-16 bg-secondary">
+      <section className="py-16 md:py-24 bg-secondary">
         <div className="medical-container">
-          <h2 className="text-2xl font-semibold text-foreground mb-8">
+          <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-8 text-center">
             Prices
           </h2>
           
-          <div className="bg-card border border-border rounded-lg overflow-hidden">
+          <div className="bg-card border border-border rounded-lg overflow-hidden max-w-3xl mx-auto">
             <div className="divide-y divide-border">
               {consultationServices.map((service, index) => (
                 <div
@@ -108,31 +110,37 @@ export default function GeneralConsultationPage() {
         </div>
       </section>
 
-      {/* Simple Note */}
-      <section className="py-10 bg-background border-t border-border">
-        <div className="medical-container">
-          <div className="max-w-2xl">
-            <h3 className="text-lg font-medium text-foreground mb-2">
-              Your Privacy Matters
-            </h3>
-            <p className="text-muted-foreground">
-              All consultations are private and confidential. Our staff are trained healthcare professionals.
-            </p>
-          </div>
+      {/* Privacy Note */}
+      <section className="py-12 bg-background border-t border-border">
+        <div className="medical-container text-center">
+          <h3 className="font-serif text-xl text-foreground mb-2">
+            Your Privacy Matters
+          </h3>
+          <p className="text-muted-foreground max-w-2xl mx-auto">
+            All consultations are private and confidential. Our staff are trained healthcare professionals.
+          </p>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="py-12 bg-primary">
-        <div className="medical-container text-center">
-          <h2 className="text-2xl font-semibold text-primary-foreground mb-4">
+      <section 
+        className="hero-section min-h-[40vh]"
+        style={{
+          backgroundImage: `url(${doctorChild})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="hero-overlay" />
+        <div className="hero-content">
+          <h2 className="hero-title text-3xl md:text-4xl">
             Need to See a Doctor?
           </h2>
-          <p className="text-primary-foreground/80 mb-6">
+          <p className="hero-subtitle">
             Book your consultation today.
           </p>
           <Link to="/book-appointment">
-            <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-8 h-14">
+            <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-10 py-6 uppercase tracking-wider">
               Book Appointment
             </Button>
           </Link>

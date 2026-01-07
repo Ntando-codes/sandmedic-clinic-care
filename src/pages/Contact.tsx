@@ -3,9 +3,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Phone, Mail, Clock } from "lucide-react";
+import { Phone, Mail, Clock, MapPin } from "lucide-react";
 import { useState } from "react";
 import { toast } from "@/hooks/use-toast";
+import nursePatient from "@/assets/nurse-patient.jpeg";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -37,26 +38,32 @@ export default function ContactPage() {
   return (
     <Layout>
       {/* Hero */}
-      <section className="bg-secondary py-12 md:py-16">
-        <div className="medical-container">
-          <div className="max-w-2xl">
-            <h1 className="text-3xl md:text-4xl font-semibold text-foreground mb-4">
-              Contact Us
-            </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Have a question? Get in touch with us.
-            </p>
-          </div>
+      <section 
+        className="hero-section"
+        style={{
+          backgroundImage: `url(${nursePatient})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="hero-overlay" />
+        <div className="hero-content">
+          <h1 className="hero-title">
+            Contact Us
+          </h1>
+          <p className="hero-subtitle">
+            We're here to help. Get in touch with our team.
+          </p>
         </div>
       </section>
 
       {/* Contact Content */}
-      <section className="py-12 md:py-16 bg-background">
+      <section className="py-16 md:py-24 bg-background">
         <div className="medical-container">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
             {/* Contact Info */}
             <div>
-              <h2 className="text-2xl font-semibold text-foreground mb-8">
+              <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-8">
                 Get In Touch
               </h2>
 
@@ -95,12 +102,23 @@ export default function ContactPage() {
                     <p className="text-muted-foreground">Sunday: Closed</p>
                   </div>
                 </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <MapPin className="h-6 w-6 text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="font-medium text-foreground mb-1">Location</h3>
+                    <p className="text-muted-foreground">Walk-ins welcome</p>
+                    <p className="text-muted-foreground">Appointments preferred</p>
+                  </div>
+                </div>
               </div>
             </div>
 
             {/* Contact Form */}
             <div>
-              <h2 className="text-2xl font-semibold text-foreground mb-8">
+              <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-8">
                 Send a Message
               </h2>
 
@@ -144,7 +162,7 @@ export default function ContactPage() {
                 <Button 
                   type="submit" 
                   size="lg" 
-                  className="bg-accent hover:bg-accent/90 text-accent-foreground px-8 h-12"
+                  className="bg-accent hover:bg-accent/90 text-accent-foreground px-8 h-12 uppercase tracking-wider"
                 >
                   Send Message
                 </Button>

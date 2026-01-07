@@ -7,6 +7,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import communityCare from "@/assets/community-care.jpeg";
 
 const generalConsultation = [
   { name: "Adult Consultation & Medication", price: "R350" },
@@ -109,29 +110,37 @@ export default function PriceListPage() {
   return (
     <Layout>
       {/* Hero */}
-      <section className="bg-secondary py-12 md:py-16">
-        <div className="medical-container">
-          <div className="max-w-2xl">
-            <h1 className="text-3xl md:text-4xl font-semibold text-foreground mb-4">
-              Price List
-            </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Clear pricing for all our services. No hidden fees.
-            </p>
-          </div>
+      <section 
+        className="hero-section"
+        style={{
+          backgroundImage: `url(${communityCare})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="hero-overlay" />
+        <div className="hero-content">
+          <h1 className="hero-title">
+            Price List
+          </h1>
+          <p className="hero-subtitle">
+            Clear pricing for all our services. No hidden fees.
+          </p>
         </div>
       </section>
 
       {/* Quick Links */}
-      <section className="py-6 bg-background border-b border-border sticky top-20 z-40">
+      <section className="py-6 bg-background border-b border-border sticky top-[108px] z-40">
         <div className="medical-container">
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap gap-4 justify-center">
             <a href="#general" className="text-sm font-medium text-primary hover:underline">
               General Consultation
             </a>
+            <span className="text-muted-foreground">•</span>
             <a href="#skincare" className="text-sm font-medium text-primary hover:underline">
               Skincare & Aesthetic
             </a>
+            <span className="text-muted-foreground">•</span>
             <a href="#ivdrip" className="text-sm font-medium text-primary hover:underline">
               IV Drip Clinic
             </a>
@@ -140,13 +149,13 @@ export default function PriceListPage() {
       </section>
 
       {/* General Consultation */}
-      <section id="general" className="py-12 md:py-16 bg-background scroll-mt-32">
+      <section id="general" className="py-16 md:py-24 bg-background scroll-mt-40">
         <div className="medical-container">
-          <h2 className="text-2xl font-semibold text-foreground mb-8">
+          <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-8 text-center">
             General Consultation
           </h2>
           
-          <div className="bg-card border border-border rounded-lg overflow-hidden max-w-3xl">
+          <div className="bg-card border border-border rounded-lg overflow-hidden max-w-3xl mx-auto">
             <div className="divide-y divide-border">
               {generalConsultation.map((service, index) => (
                 <div
@@ -163,13 +172,13 @@ export default function PriceListPage() {
       </section>
 
       {/* Skincare & Aesthetic */}
-      <section id="skincare" className="py-12 md:py-16 bg-secondary scroll-mt-32">
+      <section id="skincare" className="py-16 md:py-24 bg-secondary scroll-mt-40">
         <div className="medical-container">
-          <h2 className="text-2xl font-semibold text-foreground mb-8">
+          <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-8 text-center">
             Skincare & Aesthetic
           </h2>
           
-          <div className="max-w-3xl">
+          <div className="max-w-3xl mx-auto">
             <Accordion type="single" collapsible className="space-y-4">
               {skincareCategories.map((category, index) => (
                 <AccordionItem
@@ -201,13 +210,13 @@ export default function PriceListPage() {
       </section>
 
       {/* IV Drip Clinic */}
-      <section id="ivdrip" className="py-12 md:py-16 bg-background scroll-mt-32">
+      <section id="ivdrip" className="py-16 md:py-24 bg-background scroll-mt-40">
         <div className="medical-container">
-          <h2 className="text-2xl font-semibold text-foreground mb-8">
+          <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-8 text-center">
             IV Drip Clinic
           </h2>
           
-          <div className="bg-card border border-border rounded-lg overflow-hidden max-w-3xl">
+          <div className="bg-card border border-border rounded-lg overflow-hidden max-w-3xl mx-auto">
             <div className="divide-y divide-border">
               {ivDrips.map((drip, index) => (
                 <div
@@ -224,16 +233,24 @@ export default function PriceListPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-12 bg-primary">
-        <div className="medical-container text-center">
-          <h2 className="text-2xl font-semibold text-primary-foreground mb-4">
+      <section 
+        className="hero-section min-h-[40vh]"
+        style={{
+          backgroundImage: `url(${communityCare})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="hero-overlay" />
+        <div className="hero-content">
+          <h2 className="hero-title text-3xl md:text-4xl">
             Ready to Book?
           </h2>
-          <p className="text-primary-foreground/80 mb-6">
+          <p className="hero-subtitle">
             Book your appointment today.
           </p>
           <Link to="/book-appointment">
-            <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-8 h-14">
+            <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-10 py-6 uppercase tracking-wider">
               Book Appointment
             </Button>
           </Link>

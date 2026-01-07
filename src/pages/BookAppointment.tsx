@@ -21,6 +21,7 @@ import { format } from "date-fns";
 import { Calendar as CalendarIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "@/hooks/use-toast";
+import communityCare from "@/assets/community-care.jpeg";
 
 const serviceCategories = [
   {
@@ -109,28 +110,34 @@ export default function BookAppointmentPage() {
   return (
     <Layout>
       {/* Hero */}
-      <section className="bg-secondary py-12 md:py-16">
-        <div className="medical-container">
-          <div className="max-w-2xl">
-            <h1 className="text-3xl md:text-4xl font-semibold text-foreground mb-4">
-              Book an Appointment
-            </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Fill in the form below. We will call you to confirm your booking.
-            </p>
-          </div>
+      <section 
+        className="hero-section"
+        style={{
+          backgroundImage: `url(${communityCare})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="hero-overlay" />
+        <div className="hero-content">
+          <h1 className="hero-title">
+            Book an Appointment
+          </h1>
+          <p className="hero-subtitle">
+            Fill in the form below. We will call you to confirm.
+          </p>
         </div>
       </section>
 
       {/* Booking Form */}
-      <section className="py-12 md:py-16 bg-background">
+      <section className="py-16 md:py-24 bg-background">
         <div className="medical-container">
-          <div className="max-w-2xl">
-            <form onSubmit={handleSubmit} className="space-y-8">
+          <div className="max-w-2xl mx-auto">
+            <form onSubmit={handleSubmit} className="space-y-10">
               
               {/* Service Selection */}
               <div className="space-y-4">
-                <h2 className="text-xl font-semibold text-foreground">
+                <h2 className="font-serif text-2xl text-foreground">
                   1. Choose a Service
                 </h2>
                 <div className="grid sm:grid-cols-2 gap-4">
@@ -176,7 +183,7 @@ export default function BookAppointmentPage() {
 
               {/* Date & Time */}
               <div className="space-y-4">
-                <h2 className="text-xl font-semibold text-foreground">
+                <h2 className="font-serif text-2xl text-foreground">
                   2. Pick a Date & Time
                 </h2>
                 <div className="grid sm:grid-cols-2 gap-4">
@@ -227,7 +234,7 @@ export default function BookAppointmentPage() {
 
               {/* Contact Details */}
               <div className="space-y-4">
-                <h2 className="text-xl font-semibold text-foreground">
+                <h2 className="font-serif text-2xl text-foreground">
                   3. Your Details
                 </h2>
                 <div className="grid sm:grid-cols-2 gap-4">
@@ -278,11 +285,11 @@ export default function BookAppointmentPage() {
               </div>
 
               {/* Submit */}
-              <div>
+              <div className="text-center">
                 <Button 
                   type="submit" 
                   size="lg" 
-                  className="w-full sm:w-auto bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-12 h-14"
+                  className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-12 h-14 uppercase tracking-wider"
                 >
                   Submit Booking Request
                 </Button>
@@ -296,16 +303,14 @@ export default function BookAppointmentPage() {
       </section>
 
       {/* Note */}
-      <section className="py-10 bg-secondary border-t border-border">
-        <div className="medical-container">
-          <div className="max-w-2xl">
-            <h3 className="text-lg font-medium text-foreground mb-2">
-              Your Information is Private
-            </h3>
-            <p className="text-muted-foreground">
-              We keep your details safe and confidential. All services are provided by trained healthcare staff.
-            </p>
-          </div>
+      <section className="py-12 bg-secondary border-t border-border">
+        <div className="medical-container text-center">
+          <h3 className="font-serif text-xl text-foreground mb-2">
+            Your Information is Private
+          </h3>
+          <p className="text-muted-foreground max-w-2xl mx-auto">
+            We keep your details safe and confidential. All services are provided by trained healthcare staff.
+          </p>
         </div>
       </section>
     </Layout>

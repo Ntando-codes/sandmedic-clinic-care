@@ -68,50 +68,34 @@ const skincareCategories = [
 export default function SkincareAestheticPage() {
   return (
     <Layout>
-      {/* Hero */}
-      <section className="bg-secondary py-12 md:py-16">
-        <div className="medical-container">
-          <div className="max-w-2xl">
-            <h1 className="text-3xl md:text-4xl font-semibold text-foreground mb-4">
-              Skincare & Aesthetic
-            </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Professional skincare treatments in a clean, safe environment. All treatments are done by trained staff.
-            </p>
-          </div>
+      {/* Hero with Video Background */}
+      <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-center justify-center overflow-hidden">
+        <video 
+          autoPlay 
+          muted 
+          loop 
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover"
+        >
+          <source src={skincareVideo} type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-foreground/60" />
+        <div className="hero-content">
+          <h1 className="hero-title">
+            Skincare & Aesthetic
+          </h1>
+          <p className="hero-subtitle">
+            Professional treatments in a clean, safe environment.
+          </p>
         </div>
       </section>
 
-      {/* Video Section */}
-      <section className="py-12 md:py-16 bg-background">
+      {/* What We Offer */}
+      <section className="py-16 md:py-24 bg-background">
         <div className="medical-container">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-2xl font-semibold text-foreground mb-6 text-center">
-              See Our Treatments
-            </h2>
-            <div className="rounded-lg overflow-hidden shadow-lg">
-              <video 
-                autoPlay
-                muted
-                loop
-                playsInline
-                controls 
-                className="w-full h-auto"
-              >
-                <source src={skincareVideo} type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* What We Offer with Images */}
-      <section className="py-12 md:py-16 bg-secondary">
-        <div className="medical-container">
-          <div className="grid md:grid-cols-2 gap-10 items-center">
-            <div className="max-w-xl">
-              <h2 className="text-2xl font-semibold text-foreground mb-6">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-6">
                 What We Offer
               </h2>
               <ul className="space-y-3 text-muted-foreground mb-8">
@@ -122,6 +106,11 @@ export default function SkincareAestheticPage() {
                 <li>• Body treatments and massage</li>
                 <li>• Cavitation for body contouring</li>
               </ul>
+              <Link to="/book-appointment">
+                <Button className="bg-accent hover:bg-accent/90 text-accent-foreground">
+                  Book Treatment
+                </Button>
+              </Link>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <img 
@@ -140,13 +129,13 @@ export default function SkincareAestheticPage() {
       </section>
 
       {/* Treatments with Prices */}
-      <section className="py-12 md:py-16 bg-background">
+      <section className="py-16 md:py-24 bg-secondary">
         <div className="medical-container">
-          <h2 className="text-2xl font-semibold text-foreground mb-8">
+          <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-8 text-center">
             Treatments & Prices
           </h2>
           
-          <div className="max-w-3xl">
+          <div className="max-w-3xl mx-auto">
             <Accordion type="single" collapsible className="space-y-4">
               {skincareCategories.map((category, index) => (
                 <AccordionItem
@@ -178,30 +167,36 @@ export default function SkincareAestheticPage() {
       </section>
 
       {/* Safety Note */}
-      <section className="py-10 bg-background border-t border-border">
-        <div className="medical-container">
-          <div className="max-w-2xl">
-            <h3 className="text-lg font-medium text-foreground mb-2">
-              Safe & Clean Environment
-            </h3>
-            <p className="text-muted-foreground">
-              All our skincare treatments are performed in a hygienic setting by trained professionals. We use quality products and follow strict safety standards.
-            </p>
-          </div>
+      <section className="py-12 bg-background border-t border-border">
+        <div className="medical-container text-center">
+          <h3 className="font-serif text-xl text-foreground mb-2">
+            Safe & Clean Environment
+          </h3>
+          <p className="text-muted-foreground max-w-2xl mx-auto">
+            All treatments are performed in a hygienic setting by trained professionals. We use quality products and follow strict safety standards.
+          </p>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="py-12 bg-primary">
-        <div className="medical-container text-center">
-          <h2 className="text-2xl font-semibold text-primary-foreground mb-4">
+      <section 
+        className="hero-section min-h-[40vh]"
+        style={{
+          backgroundImage: `url(${elderlyCare})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="hero-overlay" />
+        <div className="hero-content">
+          <h2 className="hero-title text-3xl md:text-4xl">
             Book a Treatment
           </h2>
-          <p className="text-primary-foreground/80 mb-6">
+          <p className="hero-subtitle">
             Speak to our team about the best treatment for you.
           </p>
           <Link to="/book-appointment">
-            <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-8 h-14">
+            <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-10 py-6 uppercase tracking-wider">
               Book Appointment
             </Button>
           </Link>
