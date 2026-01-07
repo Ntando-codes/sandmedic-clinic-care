@@ -8,6 +8,8 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import skincareVideo from "@/assets/skincare-video.mp4";
+import elderlyCare from "@/assets/elderly-care.jpeg";
+import wheelchairCare from "@/assets/wheelchair-care.jpeg";
 
 const skincareCategories = [
   {
@@ -89,9 +91,12 @@ export default function SkincareAestheticPage() {
             </h2>
             <div className="rounded-lg overflow-hidden shadow-lg">
               <video 
+                autoPlay
+                muted
+                loop
+                playsInline
                 controls 
                 className="w-full h-auto"
-                poster=""
               >
                 <source src={skincareVideo} type="video/mp4" />
                 Your browser does not support the video tag.
@@ -101,21 +106,35 @@ export default function SkincareAestheticPage() {
         </div>
       </section>
 
-      {/* What We Offer */}
+      {/* What We Offer with Images */}
       <section className="py-12 md:py-16 bg-secondary">
         <div className="medical-container">
-          <div className="max-w-3xl">
-            <h2 className="text-2xl font-semibold text-foreground mb-6">
-              What We Offer
-            </h2>
-            <ul className="space-y-3 text-muted-foreground mb-8">
-              <li>• Chemical peels for skin renewal</li>
-              <li>• Microneedling for skin texture</li>
-              <li>• Deep cleanse facials</li>
-              <li>• Dermaplaning</li>
-              <li>• Body treatments and massage</li>
-              <li>• Cavitation for body contouring</li>
-            </ul>
+          <div className="grid md:grid-cols-2 gap-10 items-center">
+            <div className="max-w-xl">
+              <h2 className="text-2xl font-semibold text-foreground mb-6">
+                What We Offer
+              </h2>
+              <ul className="space-y-3 text-muted-foreground mb-8">
+                <li>• Chemical peels for skin renewal</li>
+                <li>• Microneedling for skin texture</li>
+                <li>• Deep cleanse facials</li>
+                <li>• Dermaplaning</li>
+                <li>• Body treatments and massage</li>
+                <li>• Cavitation for body contouring</li>
+              </ul>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <img 
+                src={elderlyCare} 
+                alt="Professional care" 
+                className="rounded-lg shadow-md w-full h-48 object-cover"
+              />
+              <img 
+                src={wheelchairCare} 
+                alt="Caring for patients" 
+                className="rounded-lg shadow-md w-full h-48 object-cover"
+              />
+            </div>
           </div>
         </div>
       </section>

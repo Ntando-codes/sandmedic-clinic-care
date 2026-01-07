@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import doctorChild from "@/assets/doctor-child.jpeg";
+import nursePatient from "@/assets/nurse-patient.jpeg";
 
 const consultationServices = [
   { name: "Adult Consultation & Medication", price: "R350" },
@@ -34,13 +36,22 @@ export default function GeneralConsultationPage() {
       {/* Hero */}
       <section className="bg-secondary py-12 md:py-16">
         <div className="medical-container">
-          <div className="max-w-2xl">
-            <h1 className="text-3xl md:text-4xl font-semibold text-foreground mb-4">
-              General Consultation
-            </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              We offer medical consultations for adults and children. Our nurses and doctors are here to help with check-ups, tests, and treatments.
-            </p>
+          <div className="grid md:grid-cols-2 gap-10 items-center">
+            <div className="max-w-xl">
+              <h1 className="text-3xl md:text-4xl font-semibold text-foreground mb-4">
+                General Consultation
+              </h1>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                We offer medical consultations for adults and children. Our nurses and doctors are here to help with check-ups, tests, and treatments.
+              </p>
+            </div>
+            <div className="hidden md:block">
+              <img 
+                src={doctorChild} 
+                alt="Doctor with child patient" 
+                className="rounded-lg shadow-lg w-full h-80 object-cover"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -48,19 +59,28 @@ export default function GeneralConsultationPage() {
       {/* What We Offer */}
       <section className="py-12 md:py-16 bg-background">
         <div className="medical-container">
-          <div className="max-w-3xl">
-            <h2 className="text-2xl font-semibold text-foreground mb-6">
-              What We Offer
-            </h2>
-            <ul className="space-y-3 text-muted-foreground mb-8">
-              <li>• Consultations for adults and children</li>
-              <li>• Follow-up and review appointments</li>
-              <li>• Antenatal care for expecting mothers</li>
-              <li>• Family planning services</li>
-              <li>• Blood tests and health checks</li>
-              <li>• Wound care and minor procedures</li>
-              <li>• Immunizations</li>
-            </ul>
+          <div className="grid md:grid-cols-2 gap-10 items-center">
+            <div>
+              <img 
+                src={nursePatient} 
+                alt="Nurse caring for patient" 
+                className="rounded-lg shadow-lg w-full h-80 object-cover"
+              />
+            </div>
+            <div className="max-w-xl">
+              <h2 className="text-2xl font-semibold text-foreground mb-6">
+                What We Offer
+              </h2>
+              <ul className="space-y-3 text-muted-foreground mb-8">
+                <li>• Consultations for adults and children</li>
+                <li>• Follow-up and review appointments</li>
+                <li>• Antenatal care for expecting mothers</li>
+                <li>• Family planning services</li>
+                <li>• Blood tests and health checks</li>
+                <li>• Wound care and minor procedures</li>
+                <li>• Immunizations</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
