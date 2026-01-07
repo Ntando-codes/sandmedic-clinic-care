@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Phone, Clock, MapPin } from "lucide-react";
+import communityCare from "@/assets/community-care.jpeg";
 
 export default function HomePage() {
   return (
@@ -9,24 +10,33 @@ export default function HomePage() {
       {/* Hero Section - Calm and Clear */}
       <section className="bg-secondary py-16 md:py-24">
         <div className="medical-container">
-          <div className="max-w-2xl">
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-foreground leading-tight mb-6">
-              Quality Medical Care You Can Trust
-            </h1>
-            <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-              Professional consultations, IV drips, and skincare treatments in a safe environment.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link to="/book-appointment">
-                <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-8 h-14 w-full sm:w-auto">
-                  Book Appointment
-                </Button>
-              </Link>
-              <Link to="/price-list">
-                <Button size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground text-lg px-8 h-14 w-full sm:w-auto">
-                  View Prices
-                </Button>
-              </Link>
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="max-w-xl">
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-foreground leading-tight mb-6">
+                Quality Medical Care You Can Trust
+              </h1>
+              <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
+                Professional consultations, IV drips, and skincare treatments in a safe environment.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Link to="/book-appointment">
+                  <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-8 h-14 w-full sm:w-auto">
+                    Book Appointment
+                  </Button>
+                </Link>
+                <Link to="/price-list">
+                  <Button size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground text-lg px-8 h-14 w-full sm:w-auto">
+                    View Prices
+                  </Button>
+                </Link>
+              </div>
+            </div>
+            <div className="hidden md:block">
+              <img 
+                src={communityCare} 
+                alt="Community care and support" 
+                className="rounded-lg shadow-lg w-full h-auto object-cover"
+              />
             </div>
           </div>
         </div>
@@ -119,23 +129,6 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Simple CTA */}
-      <section className="py-16 bg-primary">
-        <div className="medical-container text-center">
-          <h2 className="text-2xl md:text-3xl font-semibold text-primary-foreground mb-4">
-            Ready to Book?
-          </h2>
-          <p className="text-primary-foreground/80 mb-8 max-w-xl mx-auto">
-            Our team is here to help. Book your appointment today.
-          </p>
-          <Link to="/book-appointment">
-            <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-8 h-14">
-              Book Appointment
-            </Button>
-          </Link>
         </div>
       </section>
     </Layout>

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import ivChild from "@/assets/iv-child.jpeg";
 
 const ivDrips = [
   {
@@ -81,13 +82,22 @@ export default function IVDripClinicPage() {
       {/* Hero */}
       <section className="bg-secondary py-12 md:py-16">
         <div className="medical-container">
-          <div className="max-w-2xl">
-            <h1 className="text-3xl md:text-4xl font-semibold text-foreground mb-4">
-              IV Drip Clinic
-            </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Vitamin drips given by trained healthcare staff in a clean, safe environment. Each session takes about 30-45 minutes.
-            </p>
+          <div className="grid md:grid-cols-2 gap-10 items-center">
+            <div className="max-w-xl">
+              <h1 className="text-3xl md:text-4xl font-semibold text-foreground mb-4">
+                IV Drip Clinic
+              </h1>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                Vitamin drips given by trained healthcare staff in a clean, safe environment. Each session takes about 30-45 minutes.
+              </p>
+            </div>
+            <div className="hidden md:block">
+              <img 
+                src={ivChild} 
+                alt="IV drip treatment" 
+                className="rounded-lg shadow-lg w-full h-80 object-cover"
+              />
+            </div>
           </div>
         </div>
       </section>
