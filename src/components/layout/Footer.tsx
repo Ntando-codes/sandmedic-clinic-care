@@ -1,22 +1,30 @@
 import { Link } from "react-router-dom";
-import { Phone, Mail } from "lucide-react";
+import { Phone, Mail, Facebook, Instagram } from "lucide-react";
 
 export function Footer() {
   return (
     <footer className="bg-primary text-primary-foreground">
       <div className="medical-container py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
           {/* About */}
           <div>
-            <h4 className="font-semibold text-lg mb-4">SandMedic Healthcare</h4>
+            <h4 className="font-serif text-xl mb-4">SandMedic Healthcare</h4>
             <p className="text-primary-foreground/80 text-sm leading-relaxed">
               Professional medical care, IV drips, and skincare treatments in a safe environment.
             </p>
+            <div className="flex gap-4 mt-4">
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="text-primary-foreground/80 hover:text-primary-foreground">
+                <Facebook className="h-5 w-5" />
+              </a>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-primary-foreground/80 hover:text-primary-foreground">
+                <Instagram className="h-5 w-5" />
+              </a>
+            </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Services */}
           <div>
-            <h4 className="font-semibold text-lg mb-4">Quick Links</h4>
+            <h4 className="font-serif text-lg mb-4">Services</h4>
             <ul className="space-y-2">
               <li>
                 <Link to="/general-consultation" className="text-primary-foreground/80 hover:text-primary-foreground text-sm">
@@ -38,6 +46,28 @@ export function Footer() {
                   Price List
                 </Link>
               </li>
+            </ul>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h4 className="font-serif text-lg mb-4">Quick Links</h4>
+            <ul className="space-y-2">
+              <li>
+                <Link to="/" className="text-primary-foreground/80 hover:text-primary-foreground text-sm">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link to="/about" className="text-primary-foreground/80 hover:text-primary-foreground text-sm">
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact" className="text-primary-foreground/80 hover:text-primary-foreground text-sm">
+                  Contact
+                </Link>
+              </li>
               <li>
                 <Link to="/book-appointment" className="text-primary-foreground/80 hover:text-primary-foreground text-sm">
                   Book Appointment
@@ -48,7 +78,7 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="font-semibold text-lg mb-4">Contact</h4>
+            <h4 className="font-serif text-lg mb-4">Contact</h4>
             <ul className="space-y-3">
               <li className="flex items-center gap-3 text-sm text-primary-foreground/80">
                 <Phone className="h-4 w-4 flex-shrink-0" />

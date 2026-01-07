@@ -3,97 +3,95 @@ import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Phone, Clock, MapPin } from "lucide-react";
 import communityCare from "@/assets/community-care.jpeg";
+import doctorChild from "@/assets/doctor-child.jpeg";
+import nursePatient from "@/assets/nurse-patient.jpeg";
 
 export default function HomePage() {
   return (
     <Layout>
-      {/* Hero Section - Calm and Clear */}
-      <section className="bg-secondary py-16 md:py-24">
-        <div className="medical-container">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="max-w-xl">
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-foreground leading-tight mb-6">
-                Quality Medical Care You Can Trust
-              </h1>
-              <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                Professional consultations, IV drips, and skincare treatments in a safe environment.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link to="/book-appointment">
-                  <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-8 h-14 w-full sm:w-auto">
-                    Book Appointment
-                  </Button>
-                </Link>
-                <Link to="/price-list">
-                  <Button size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground text-lg px-8 h-14 w-full sm:w-auto">
-                    View Prices
-                  </Button>
-                </Link>
-              </div>
-            </div>
-            <div className="hidden md:block">
-              <img 
-                src={communityCare} 
-                alt="Community care and support" 
-                className="rounded-lg shadow-lg w-full h-auto object-cover"
-              />
-            </div>
-          </div>
+      {/* Hero Section - Full screen with background image */}
+      <section 
+        className="hero-section min-h-[80vh]"
+        style={{
+          backgroundImage: `url(${communityCare})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="hero-overlay" />
+        <div className="hero-content">
+          <h1 className="hero-title">
+            Compassionate &<br />
+            Quality Medical Care
+          </h1>
+          <p className="hero-subtitle">
+            Professional consultations, IV drips, and skincare treatments in a safe, caring environment.
+          </p>
+          <Link to="/book-appointment">
+            <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground text-lg px-10 py-6 uppercase tracking-wider">
+              Request Appointment
+            </Button>
+          </Link>
         </div>
       </section>
 
-      {/* Service Cards - Simple and Readable */}
-      <section className="py-16 md:py-20 bg-background">
+      {/* Services Overview */}
+      <section className="py-16 md:py-24 bg-background">
         <div className="medical-container">
-          <h2 className="text-2xl md:text-3xl font-semibold text-foreground mb-10 text-center">
-            Our Services
-          </h2>
+          <div className="text-center mb-12">
+            <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-4">
+              Our Services
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              We provide a range of medical and wellness services for the whole family.
+            </p>
+          </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             {/* General Consultation */}
-            <Link
-              to="/general-consultation"
-              className="bg-card border border-border rounded-lg p-8 hover:border-primary transition-colors"
-            >
-              <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-6">
-                <div className="w-4 h-4 rounded-full bg-primary" />
+            <Link to="/general-consultation" className="group">
+              <div className="relative h-64 overflow-hidden rounded-lg mb-4">
+                <img 
+                  src={doctorChild} 
+                  alt="General Consultation" 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+                <div className="absolute inset-0 bg-foreground/30 group-hover:bg-foreground/40 transition-colors" />
               </div>
-              <h3 className="text-xl font-semibold text-foreground mb-3">
-                General Consultation
-              </h3>
-              <p className="text-muted-foreground leading-relaxed">
+              <h3 className="font-serif text-xl text-foreground mb-2">General Consultation</h3>
+              <p className="text-muted-foreground text-sm">
                 Doctor and nurse consultations, testing, and basic treatment.
               </p>
             </Link>
 
             {/* Skincare & Aesthetic */}
-            <Link
-              to="/skincare-aesthetic"
-              className="bg-card border border-border rounded-lg p-8 hover:border-primary transition-colors"
-            >
-              <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-6">
-                <div className="w-4 h-4 rounded-full bg-primary" />
+            <Link to="/skincare-aesthetic" className="group">
+              <div className="relative h-64 overflow-hidden rounded-lg mb-4">
+                <img 
+                  src={nursePatient} 
+                  alt="Skincare & Aesthetic" 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+                <div className="absolute inset-0 bg-foreground/30 group-hover:bg-foreground/40 transition-colors" />
               </div>
-              <h3 className="text-xl font-semibold text-foreground mb-3">
-                Skincare & Aesthetic
-              </h3>
-              <p className="text-muted-foreground leading-relaxed">
+              <h3 className="font-serif text-xl text-foreground mb-2">Skincare & Aesthetic</h3>
+              <p className="text-muted-foreground text-sm">
                 Facials, peels, microneedling, and body treatments.
               </p>
             </Link>
 
             {/* IV Drip Clinic */}
-            <Link
-              to="/iv-drip-clinic"
-              className="bg-card border border-border rounded-lg p-8 hover:border-primary transition-colors"
-            >
-              <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-6">
-                <div className="w-4 h-4 rounded-full bg-primary" />
+            <Link to="/iv-drip-clinic" className="group">
+              <div className="relative h-64 overflow-hidden rounded-lg mb-4">
+                <img 
+                  src={communityCare} 
+                  alt="IV Drip Clinic" 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+                <div className="absolute inset-0 bg-foreground/30 group-hover:bg-foreground/40 transition-colors" />
               </div>
-              <h3 className="text-xl font-semibold text-foreground mb-3">
-                IV Drip Clinic
-              </h3>
-              <p className="text-muted-foreground leading-relaxed">
+              <h3 className="font-serif text-xl text-foreground mb-2">IV Drip Clinic</h3>
+              <p className="text-muted-foreground text-sm">
                 Vitamin drips for energy, immunity, recovery, and wellness.
               </p>
             </Link>
@@ -101,32 +99,63 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Simple Info Bar */}
-      <section className="py-10 bg-secondary border-t border-border">
+      {/* Info Bar */}
+      <section className="py-12 bg-primary text-primary-foreground">
         <div className="medical-container">
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="flex items-center gap-4">
-              <Phone className="h-6 w-6 text-primary flex-shrink-0" />
+          <div className="grid md:grid-cols-3 gap-8 text-center">
+            <div className="flex flex-col items-center gap-3">
+              <Phone className="h-8 w-8" />
               <div>
-                <p className="font-medium text-foreground">Call Us</p>
-                <a href="tel:0678184734" className="text-muted-foreground hover:text-primary">
+                <p className="font-medium text-lg">Call Us</p>
+                <a href="tel:0678184734" className="text-primary-foreground/80 hover:text-primary-foreground">
                   067 818 4734
                 </a>
               </div>
             </div>
-            <div className="flex items-center gap-4">
-              <Clock className="h-6 w-6 text-primary flex-shrink-0" />
+            <div className="flex flex-col items-center gap-3">
+              <Clock className="h-8 w-8" />
               <div>
-                <p className="font-medium text-foreground">Opening Hours</p>
-                <p className="text-muted-foreground">Mon - Sat: 8am - 6pm</p>
+                <p className="font-medium text-lg">Opening Hours</p>
+                <p className="text-primary-foreground/80">Mon - Sat: 8am - 6pm</p>
               </div>
             </div>
-            <div className="flex items-center gap-4">
-              <MapPin className="h-6 w-6 text-primary flex-shrink-0" />
+            <div className="flex flex-col items-center gap-3">
+              <MapPin className="h-8 w-8" />
               <div>
-                <p className="font-medium text-foreground">Walk-ins Welcome</p>
-                <p className="text-muted-foreground">Appointments preferred</p>
+                <p className="font-medium text-lg">Walk-ins Welcome</p>
+                <p className="text-primary-foreground/80">Appointments preferred</p>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About Preview */}
+      <section className="py-16 md:py-24 bg-secondary">
+        <div className="medical-container">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-6">
+                About SandMedic
+              </h2>
+              <p className="text-muted-foreground mb-4 leading-relaxed">
+                We are a community-focused healthcare clinic providing professional medical services in a safe and caring environment.
+              </p>
+              <p className="text-muted-foreground mb-6 leading-relaxed">
+                Our team of trained healthcare professionals is dedicated to providing quality care for you and your family.
+              </p>
+              <Link to="/about">
+                <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
+                  Learn More About Us
+                </Button>
+              </Link>
+            </div>
+            <div className="relative">
+              <img 
+                src={nursePatient} 
+                alt="Our caring team" 
+                className="rounded-lg shadow-lg w-full h-auto object-cover"
+              />
             </div>
           </div>
         </div>

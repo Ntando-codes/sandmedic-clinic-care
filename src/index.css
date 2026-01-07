@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap');
 
 @layer base {
   :root {
@@ -131,6 +131,33 @@
 
   .trust-badge {
     @apply inline-flex items-center gap-2 px-4 py-2 bg-primary-light text-primary rounded-full text-sm font-medium;
+  }
+
+  /* Hero section with background image */
+  .hero-section {
+    @apply relative min-h-[60vh] md:min-h-[70vh] flex items-center justify-center;
+  }
+
+  .hero-overlay {
+    @apply absolute inset-0 bg-foreground/50;
+  }
+
+  .hero-content {
+    @apply relative z-10 text-center px-4 max-w-4xl mx-auto;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    @apply text-4xl md:text-5xl lg:text-6xl font-medium text-white leading-tight mb-6;
+  }
+
+  .hero-subtitle {
+    @apply text-lg md:text-xl text-white/90 mb-8 max-w-2xl mx-auto;
+  }
+
+  /* Elegant serif font for headings */
+  .font-serif {
+    font-family: 'Playfair Display', serif;
   }
 }
 

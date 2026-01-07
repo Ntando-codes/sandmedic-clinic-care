@@ -1,15 +1,17 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Phone } from "lucide-react";
+import { Menu, X, Phone, Facebook, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/healthcare-logo.jpeg";
 
 const navItems = [
   { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
   { label: "General Consultation", href: "/general-consultation" },
   { label: "Skincare & Aesthetic", href: "/skincare-aesthetic" },
   { label: "IV Drip Clinic", href: "/iv-drip-clinic" },
   { label: "Price List", href: "/price-list" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export function Navbar() {
@@ -17,16 +19,37 @@ export function Navbar() {
   const location = useLocation();
 
   return (
-    <header className="sticky top-0 z-50 bg-background border-b border-border">
+    <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
+      {/* Top bar with social and phone */}
+      <div className="bg-primary text-primary-foreground">
+        <div className="medical-container">
+          <div className="flex items-center justify-between py-2 text-sm">
+            <div className="flex items-center gap-4">
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="hover:opacity-80">
+                <Facebook className="h-4 w-4" />
+              </a>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="hover:opacity-80">
+                <Instagram className="h-4 w-4" />
+              </a>
+            </div>
+            <a href="tel:0678184734" className="flex items-center gap-2 hover:opacity-80">
+              <Phone className="h-4 w-4" />
+              <span>067 818 4734</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Main navigation */}
       <nav className="medical-container">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center">
-            <img src={logo} alt="SandMedic Healthcare" className="h-20 w-auto object-contain" />
+            <img src={logo} alt="SandMedic Healthcare" className="h-16 w-auto object-contain" />
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-6">
+          <div className="hidden xl:flex items-center gap-6">
             {navItems.map((item) => (
               <Link
                 key={item.href}
@@ -43,13 +66,9 @@ export function Navbar() {
           </div>
 
           {/* Desktop CTA */}
-          <div className="hidden lg:flex items-center gap-3">
-            <a href="tel:0678184734" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary">
-              <Phone className="h-4 w-4" />
-              067 818 4734
-            </a>
+          <div className="hidden xl:block">
             <Link to="/book-appointment">
-              <Button className="bg-accent hover:bg-accent/90 text-accent-foreground">
+              <Button className="bg-accent hover:bg-accent/90 text-accent-foreground uppercase tracking-wider px-6">
                 Book Appointment
               </Button>
             </Link>
@@ -58,7 +77,7 @@ export function Navbar() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2 text-foreground"
+            className="xl:hidden p-2 text-foreground"
             aria-label="Toggle menu"
           >
             {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -67,7 +86,7 @@ export function Navbar() {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="lg:hidden py-4 border-t border-border">
+          <div className="xl:hidden py-4 border-t border-border">
             <div className="flex flex-col gap-4">
               {navItems.map((item) => (
                 <Link
@@ -83,13 +102,9 @@ export function Navbar() {
                   {item.label}
                 </Link>
               ))}
-              <div className="flex flex-col gap-3 pt-4 border-t border-border">
-                <a href="tel:0678184734" className="flex items-center gap-2 text-base text-foreground">
-                  <Phone className="h-5 w-5 text-primary" />
-                  067 818 4734
-                </a>
+              <div className="pt-4 border-t border-border">
                 <Link to="/book-appointment" onClick={() => setIsOpen(false)}>
-                  <Button className="w-full bg-accent hover:bg-accent/90 text-accent-foreground text-base py-6">
+                  <Button className="w-full bg-accent hover:bg-accent/90 text-accent-foreground text-base py-6 uppercase tracking-wider">
                     Book Appointment
                   </Button>
                 </Link>

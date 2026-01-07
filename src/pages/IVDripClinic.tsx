@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import ivChild from "@/assets/iv-child.jpeg";
+import communityCare from "@/assets/community-care.jpeg";
 
 const ivDrips = [
   {
@@ -80,61 +81,58 @@ export default function IVDripClinicPage() {
   return (
     <Layout>
       {/* Hero */}
-      <section className="bg-secondary py-12 md:py-16">
-        <div className="medical-container">
-          <div className="grid md:grid-cols-2 gap-10 items-center">
-            <div className="max-w-xl">
-              <h1 className="text-3xl md:text-4xl font-semibold text-foreground mb-4">
-                IV Drip Clinic
-              </h1>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                Vitamin drips given by trained healthcare staff in a clean, safe environment. Each session takes about 30-45 minutes.
-              </p>
-            </div>
-            <div className="hidden md:block">
-              <img 
-                src={ivChild} 
-                alt="IV drip treatment" 
-                className="rounded-lg shadow-lg w-full h-80 object-cover"
-              />
-            </div>
-          </div>
+      <section 
+        className="hero-section"
+        style={{
+          backgroundImage: `url(${ivChild})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="hero-overlay" />
+        <div className="hero-content">
+          <h1 className="hero-title">
+            IV Drip Clinic
+          </h1>
+          <p className="hero-subtitle">
+            Vitamin drips given by trained healthcare staff in a clean, safe environment.
+          </p>
         </div>
       </section>
 
       {/* How It Works */}
-      <section className="py-12 md:py-16 bg-background">
+      <section className="py-16 md:py-24 bg-background">
         <div className="medical-container">
-          <div className="max-w-2xl">
-            <h2 className="text-2xl font-semibold text-foreground mb-6">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-12">
               How It Works
             </h2>
-            <ol className="space-y-4 text-muted-foreground">
-              <li className="flex gap-4">
-                <span className="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-medium">1</span>
-                <span>Book your appointment and choose a drip.</span>
-              </li>
-              <li className="flex gap-4">
-                <span className="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-medium">2</span>
-                <span>We do a quick health check before your drip.</span>
-              </li>
-              <li className="flex gap-4">
-                <span className="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-medium">3</span>
-                <span>Relax while the drip is administered.</span>
-              </li>
-              <li className="flex gap-4">
-                <span className="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-medium">4</span>
-                <span>You're done! Most people feel the benefits within hours.</span>
-              </li>
-            </ol>
+            <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-8">
+              <div>
+                <div className="w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center mx-auto mb-4 font-medium text-lg">1</div>
+                <p className="text-muted-foreground">Book your appointment and choose a drip.</p>
+              </div>
+              <div>
+                <div className="w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center mx-auto mb-4 font-medium text-lg">2</div>
+                <p className="text-muted-foreground">We do a quick health check before your drip.</p>
+              </div>
+              <div>
+                <div className="w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center mx-auto mb-4 font-medium text-lg">3</div>
+                <p className="text-muted-foreground">Relax while the drip is administered.</p>
+              </div>
+              <div>
+                <div className="w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center mx-auto mb-4 font-medium text-lg">4</div>
+                <p className="text-muted-foreground">You're done! Most people feel benefits within hours.</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Drip Cards */}
-      <section className="py-12 md:py-16 bg-secondary">
+      <section className="py-16 md:py-24 bg-secondary">
         <div className="medical-container">
-          <h2 className="text-2xl font-semibold text-foreground mb-8">
+          <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-12 text-center">
             Our IV Drips
           </h2>
 
@@ -142,9 +140,9 @@ export default function IVDripClinicPage() {
             {ivDrips.map((drip, index) => (
               <div
                 key={index}
-                className="bg-card border border-border rounded-lg p-6"
+                className="bg-card border border-border rounded-lg p-6 hover:shadow-md transition-shadow"
               >
-                <h3 className="text-lg font-semibold text-foreground mb-2">
+                <h3 className="font-serif text-lg font-semibold text-foreground mb-2">
                   {drip.name}
                 </h3>
                 <p className="text-muted-foreground text-sm mb-4 leading-relaxed">
@@ -165,30 +163,36 @@ export default function IVDripClinicPage() {
       </section>
 
       {/* Safety Note */}
-      <section className="py-10 bg-background border-t border-border">
-        <div className="medical-container">
-          <div className="max-w-2xl">
-            <h3 className="text-lg font-medium text-foreground mb-2">
-              Your Safety Comes First
-            </h3>
-            <p className="text-muted-foreground">
-              All IV drips are given by qualified healthcare staff. We use sterile equipment and follow strict hygiene standards. Before your first drip, we do a brief health check.
-            </p>
-          </div>
+      <section className="py-12 bg-background border-t border-border">
+        <div className="medical-container text-center">
+          <h3 className="font-serif text-xl text-foreground mb-2">
+            Your Safety Comes First
+          </h3>
+          <p className="text-muted-foreground max-w-2xl mx-auto">
+            All IV drips are given by qualified healthcare staff. We use sterile equipment and follow strict hygiene standards. Before your first drip, we do a brief health check.
+          </p>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="py-12 bg-primary">
-        <div className="medical-container text-center">
-          <h2 className="text-2xl font-semibold text-primary-foreground mb-4">
+      <section 
+        className="hero-section min-h-[40vh]"
+        style={{
+          backgroundImage: `url(${communityCare})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="hero-overlay" />
+        <div className="hero-content">
+          <h2 className="hero-title text-3xl md:text-4xl">
             Ready to Try an IV Drip?
           </h2>
-          <p className="text-primary-foreground/80 mb-6">
+          <p className="hero-subtitle">
             Book your session today.
           </p>
           <Link to="/book-appointment">
-            <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-8 h-14">
+            <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-10 py-6 uppercase tracking-wider">
               Book Appointment
             </Button>
           </Link>
