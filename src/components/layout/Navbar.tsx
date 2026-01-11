@@ -19,33 +19,40 @@ export function Navbar() {
   const location = useLocation();
 
   return (
-    <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
-      {/* Top bar with social and phone */}
-      <div className="bg-primary text-primary-foreground">
+    <header className="sticky top-0 z-50 bg-white shadow-sm">
+      {/* Top banner with clinic name */}
+      <div className="bg-white border-b border-border">
         <div className="medical-container">
-          <div className="flex items-center justify-between py-2 text-sm">
+          <div className="flex items-center justify-between py-3">
             <div className="flex items-center gap-4">
-              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="hover:opacity-80">
-                <Facebook className="h-4 w-4" />
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/80">
+                <Facebook className="h-5 w-5" />
               </a>
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="hover:opacity-80">
-                <Instagram className="h-4 w-4" />
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/80">
+                <Instagram className="h-5 w-5" />
               </a>
             </div>
-            <a href="tel:0678184734" className="flex items-center gap-2 hover:opacity-80">
+            <h2 className="font-serif text-lg md:text-xl text-primary font-semibold tracking-wide hidden sm:block">
+              SandMedic Healthcare
+            </h2>
+            <a href="tel:0678184734" className="flex items-center gap-2 text-primary hover:text-primary/80">
               <Phone className="h-4 w-4" />
-              <span>067 818 4734</span>
+              <span className="font-medium">067 818 4734</span>
             </a>
           </div>
         </div>
       </div>
 
       {/* Main navigation */}
-      <nav className="medical-container">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo */}
+      <nav className="medical-container bg-white">
+        <div className="flex items-center justify-between h-24">
+          {/* Logo - Much bigger */}
           <Link to="/" className="flex items-center">
-            <img src={logo} alt="SandMedic Healthcare" className="h-16 w-auto object-contain" />
+            <img 
+              src={logo} 
+              alt="SandMedic Healthcare" 
+              className="h-20 md:h-24 w-auto object-contain" 
+            />
           </Link>
 
           {/* Desktop Navigation */}
@@ -86,7 +93,7 @@ export function Navbar() {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="xl:hidden py-4 border-t border-border">
+          <div className="xl:hidden py-4 border-t border-border bg-white">
             <div className="flex flex-col gap-4">
               {navItems.map((item) => (
                 <Link
