@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { toast } from "@/hooks/use-toast";
+import { Printer, Download } from "lucide-react";
 
 interface FormField {
   value: string;
@@ -892,18 +893,30 @@ export function MedicalFileForm() {
         </Button>
       </div>
 
-      {/* Submit Button */}
+      {/* Submit & Print Buttons */}
       <div className="text-center space-y-4">
-        <Button 
-          type="submit" 
-          size="lg" 
-          disabled={isSubmitting}
-          className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-12 h-14 uppercase tracking-wider"
-        >
-          {isSubmitting ? "Submitting..." : "Submit Medical File / Dien Mediese Lêer In"}
-        </Button>
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <Button 
+            type="submit" 
+            size="lg" 
+            disabled={isSubmitting}
+            className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-12 h-14 uppercase tracking-wider"
+          >
+            {isSubmitting ? "Submitting..." : "Submit Medical File"}
+          </Button>
+          <Button 
+            type="button" 
+            size="lg" 
+            variant="outline"
+            onClick={() => window.print()}
+            className="text-lg px-8 h-14 gap-2"
+          >
+            <Printer className="h-5 w-5" />
+            Print / Download PDF
+          </Button>
+        </div>
         <p className="text-sm text-muted-foreground">
-          Your information is kept confidential and secure.
+          Your information is kept confidential and secure. Use Print to save as PDF.
         </p>
       </div>
     </form>

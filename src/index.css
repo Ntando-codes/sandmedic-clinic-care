@@ -179,3 +179,87 @@
     animation: loading-bar 1.5s ease-in-out infinite;
   }
 }
+
+/* Print styles for medical form */
+@media print {
+  /* Hide non-essential elements */
+  header, footer, nav,
+  .hero-section,
+  button[type="submit"],
+  button:has(.lucide-printer),
+  .fixed {
+    display: none !important;
+  }
+
+  /* Reset background and ensure readability */
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 12pt;
+    line-height: 1.4;
+  }
+
+  /* Form styling for print */
+  form {
+    padding: 0 !important;
+  }
+
+  .bg-card, .bg-secondary {
+    background: white !important;
+    border: 1px solid #ccc !important;
+    page-break-inside: avoid;
+    margin-bottom: 1rem;
+  }
+
+  /* Input fields show values clearly */
+  input, select {
+    border: none !important;
+    border-bottom: 1px solid #999 !important;
+    background: transparent !important;
+    padding: 4px 0 !important;
+    height: auto !important;
+    min-height: 24px;
+  }
+
+  /* Labels styling */
+  label {
+    font-weight: 600 !important;
+    font-size: 10pt;
+  }
+
+  /* Section headers */
+  h2 {
+    font-size: 14pt !important;
+    border-bottom: 2px solid #333 !important;
+    padding-bottom: 8px !important;
+    margin-bottom: 12px !important;
+  }
+
+  h3 {
+    font-size: 12pt !important;
+  }
+
+  /* Add clinic header for print */
+  form::before {
+    content: "SandMedic Healthcare - Medical File / Mediese Lêer";
+    display: block;
+    text-align: center;
+    font-size: 18pt;
+    font-weight: bold;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #333;
+  }
+
+  /* Ensure grid layouts print well */
+  .grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  /* Page breaks */
+  section {
+    page-break-inside: avoid;
+  }
+}
