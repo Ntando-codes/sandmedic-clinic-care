@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Phone, Facebook, Instagram } from "lucide-react";
+import { Menu, X, Phone, Facebook, Instagram, LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/healthcare-logo.jpeg";
 
@@ -35,10 +35,18 @@ export function Navbar() {
             <h2 className="font-serif text-lg md:text-xl text-primary font-semibold tracking-wide hidden sm:block">
               SandMedic Healthcare
             </h2>
-            <a href="tel:0678184734" className="flex items-center gap-2 text-primary hover:text-primary/80">
-              <Phone className="h-4 w-4" />
-              <span className="font-medium">067 818 4734</span>
-            </a>
+            <div className="flex items-center gap-4">
+              <a href="tel:0678184734" className="flex items-center gap-2 text-primary hover:text-primary/80">
+                <Phone className="h-4 w-4" />
+                <span className="font-medium">067 818 4734</span>
+              </a>
+              <Link to="/staff-login">
+                <Button variant="ghost" size="sm" className="text-primary hover:text-primary/80 hover:bg-primary/5 gap-2">
+                  <LogIn className="h-4 w-4" />
+                  <span className="hidden sm:inline">Staff Login</span>
+                </Button>
+              </Link>
+            </div>
           </div>
         </div>
       </div>
