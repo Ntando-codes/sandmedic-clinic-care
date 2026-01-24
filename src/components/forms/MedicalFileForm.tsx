@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -11,7 +11,8 @@ import {
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { toast } from "@/hooks/use-toast";
-import { Printer, Download } from "lucide-react";
+import { Printer } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 
 interface FormField {
   value: string;
@@ -179,7 +180,7 @@ export function MedicalFileForm() {
     });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
     // Mark all fields as touched
@@ -204,14 +205,68 @@ export function MedicalFileForm() {
     
     setIsSubmitting(true);
     
-    // Simulate submission
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      // Prepare patient data for database
+      const patientData = {
+        first_name: formData.firstNames.value.trim(),
+        last_name: formData.surname.value.trim(),
+        id_number: formData.idNumber.value.trim() || null,
+        date_of_birth: formData.dateOfBirth.value || null,
+        gender: formData.title.value === "Mr" ? "Male" : formData.title.value === "Mrs" || formData.title.value === "Miss" || formData.title.value === "Ms" ? "Female" : null,
+        phone: formData.cell.value.trim(),
+        email: formData.email.value.trim() || null,
+        address: formData.respHomeAddress.value.trim() || null,
+        medical_aid_name: formData.medicalAidName.value.trim() || null,
+        medical_aid_number: formData.medicalAidNumber.value.trim() || null,
+        medical_aid_plan: null,
+        emergency_contact_name: formData.nearestName.value.trim() || null,
+        emergency_contact_phone: formData.nearestCell.value.trim() || null,
+        emergency_contact_relationship: formData.nearestRelationship.value.trim() || null,
+        account_holder_name: formData.respFirstNames.value.trim() && formData.respSurname.value.trim() 
+          ? `${formData.respFirstNames.value.trim()} ${formData.respSurname.value.trim()}` 
+          : null,
+        account_holder_id: formData.respIdNumber.value.trim() || null,
+        account_holder_phone: formData.respCell.value.trim() || null,
+        notes: formData.referredByName.value.trim() 
+          ? `Referred by: ${formData.referredByName.value.trim()} (${formData.referredByTel.value.trim() || "No phone"})` 
+          : null,
+      };
+
+      const { data, error } = await supabase
+        .from("patients")
+        .insert(patientData)
+        .select()
+        .single();
+
+      if (error) {
+        console.error("Error saving patient:", error);
+        toast({
+          title: "Submission Failed",
+          description: error.message || "There was an error saving your information. Please try again.",
+          variant: "destructive",
+        });
+        return;
+      }
+
       toast({
         title: "Medical File Submitted Successfully",
         description: "Your medical file has been received. We will contact you to confirm your appointment.",
       });
-    }, 1500);
+
+      // Reset form after successful submission
+      setFormData(initialFormData);
+      setFamilyMembers([{ name: "", dateOfBirth: "", allergies: "", other: "" }]);
+      
+    } catch (err) {
+      console.error("Unexpected error:", err);
+      toast({
+        title: "Submission Failed",
+        description: "An unexpected error occurred. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
