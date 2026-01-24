@@ -232,11 +232,12 @@ export function MedicalFileForm() {
           : null,
       };
 
-      const { data, error } = await supabase
+      // IMPORTANT: do not request the inserted row back.
+      // Non-staff users are not allowed to SELECT from patients, so using `.select()`
+      // would fail even if INSERT is allowed by RLS.
+      const { error } = await supabase
         .from("patients")
-        .insert(patientData)
-        .select()
-        .single();
+        .insert(patientData);
 
       if (error) {
         console.error("Error saving patient:", error);
