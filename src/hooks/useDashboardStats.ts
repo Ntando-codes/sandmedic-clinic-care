@@ -1,12 +1,33 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { format, startOfDay, endOfDay } from "date-fns";
+import { format } from "date-fns";
 
 export interface DashboardStats {
   totalPatients: number;
   todaysAppointments: number;
   pendingConfirmations: number;
   completedToday: number;
+}
+
+export interface RecentPatient {
+  id: string;
+  first_name: string;
+  last_name: string;
+  phone: string;
+  email: string | null;
+  date_of_birth: string | null;
+  gender: string | null;
+  id_number: string | null;
+  address: string | null;
+  medical_aid_name: string | null;
+  medical_aid_number: string | null;
+  medical_aid_plan: string | null;
+  emergency_contact_name: string | null;
+  emergency_contact_phone: string | null;
+  emergency_contact_relationship: string | null;
+  allergies: string[] | null;
+  chronic_conditions: string[] | null;
+  created_at: string;
 }
 
 export interface TodayAppointment {
@@ -141,6 +162,44 @@ export function usePendingAppointments() {
         status: apt.status || "booked",
         patient: apt.patients as { first_name: string; last_name: string } | null,
       }));
+    },
+    refetchInterval: 30000,
+  });
+}
+
+export function useRecentPatients() {
+  return useQuery({
+    queryKey: ["recent-patients"],
+    queryFn: async (): Promise<RecentPatient[]> => {
+      const { data, error } = await supabase
+        .from("patients")
+        .select(`
+          id,
+          first_name,
+          last_name,
+          phone,
+          email,
+          date_of_birth,
+          gender,
+          id_number,
+          address,
+          medical_aid_name,
+          medical_aid_number,
+          medical_aid_plan,
+          emergency_contact_name,
+          emergency_contact_phone,
+          emergency_contact_relationship,
+          allergies,
+          chronic_conditions,
+          created_at
+        `)
+        .eq("is_archived", false)
+        .order("created_at", { ascending: false })
+        .limit(10);
+
+      if (error) throw error;
+
+      return data || [];
     },
     refetchInterval: 30000,
   });

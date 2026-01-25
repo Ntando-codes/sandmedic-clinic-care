@@ -1,9 +1,10 @@
 import { useAuth } from "@/contexts/AuthContext";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Users, Calendar, Clock, CheckCircle2, Loader2 } from "lucide-react";
-import { useDashboardStats, useTodaysAppointments, usePendingAppointments } from "@/hooks/useDashboardStats";
+import { Users, Calendar, Clock, CheckCircle2, Loader2, UserPlus } from "lucide-react";
+import { useDashboardStats, useTodaysAppointments, usePendingAppointments, useRecentPatients } from "@/hooks/useDashboardStats";
 import { Badge } from "@/components/ui/badge";
+import { RecentPatientCard } from "@/components/dashboard/RecentPatientCard";
 
 const departmentColors: Record<string, string> = {
   general: "bg-blue-100 text-blue-800",
@@ -26,6 +27,7 @@ export default function Dashboard() {
   const { data: stats, isLoading: statsLoading } = useDashboardStats();
   const { data: todaysAppointments, isLoading: appointmentsLoading } = useTodaysAppointments();
   const { data: pendingAppointments, isLoading: pendingLoading } = usePendingAppointments();
+  const { data: recentPatients, isLoading: patientsLoading } = useRecentPatients();
 
   const statsCards = [
     {
@@ -193,6 +195,37 @@ export default function Dashboard() {
             </CardContent>
           </Card>
         </div>
+
+        {/* Recent Patient Registrations */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <UserPlus className="h-5 w-5" />
+              Recent Patient Registrations
+            </CardTitle>
+            <CardDescription>
+              Patients who recently filled out the medical intake form
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            {patientsLoading ? (
+              <div className="flex justify-center py-8">
+                <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+              </div>
+            ) : recentPatients && recentPatients.length > 0 ? (
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {recentPatients.map((patient) => (
+                  <RecentPatientCard key={patient.id} patient={patient} />
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-8 text-muted-foreground">
+                <Users className="h-12 w-12 mx-auto mb-3 opacity-50" />
+                <p>No patients registered yet</p>
+              </div>
+            )}
+          </CardContent>
+        </Card>
 
       </div>
     </DashboardLayout>
