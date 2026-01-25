@@ -32,15 +32,15 @@ interface DashboardLayoutProps {
 }
 
 const navItems = [
-  { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard, roles: ["receptionist", "developer"] },
-  { label: "Patients", href: "/dashboard/patients", icon: Users, roles: ["receptionist", "developer"] },
-  { label: "Appointments", href: "/dashboard/appointments", icon: Calendar, roles: ["receptionist", "developer"] },
-  { label: "Messages", href: "/dashboard/messages", icon: MessageSquare, roles: ["receptionist", "developer"] },
-  { label: "Services", href: "/dashboard/services", icon: Stethoscope, roles: ["receptionist", "developer"] },
-  { label: "Documents", href: "/dashboard/documents", icon: FileText, roles: ["receptionist", "developer"] },
-  { label: "Statistics", href: "/dashboard/statistics", icon: BarChart3, roles: ["developer"] },
-  { label: "Settings", href: "/dashboard/settings", icon: Settings, roles: ["developer"] },
-  { label: "Help", href: "/dashboard/help", icon: HelpCircle, roles: ["receptionist", "developer"] },
+  { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+  { label: "Patients", href: "/dashboard/patients", icon: Users },
+  { label: "Appointments", href: "/dashboard/appointments", icon: Calendar },
+  { label: "Messages", href: "/dashboard/messages", icon: MessageSquare },
+  { label: "Services", href: "/dashboard/services", icon: Stethoscope },
+  { label: "Documents", href: "/dashboard/documents", icon: FileText },
+  { label: "Statistics", href: "/dashboard/statistics", icon: BarChart3 },
+  { label: "Settings", href: "/dashboard/settings", icon: Settings },
+  { label: "Help", href: "/dashboard/help", icon: HelpCircle },
 ];
 
 export function DashboardLayout({ children }: DashboardLayoutProps) {
@@ -49,9 +49,8 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   const navigate = useNavigate();
   const { user, role, signOut } = useAuth();
 
-  const filteredNavItems = navItems.filter(
-    (item) => item.roles.includes(role || "receptionist")
-  );
+  // All nav items visible to all staff
+  const filteredNavItems = navItems;
 
   const handleSignOut = async () => {
     await signOut();

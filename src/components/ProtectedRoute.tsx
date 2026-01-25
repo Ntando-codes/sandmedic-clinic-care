@@ -5,11 +5,10 @@ import { Loader2 } from "lucide-react";
 
 interface ProtectedRouteProps {
   children: ReactNode;
-  requiredRole?: "receptionist" | "developer";
 }
 
-export function ProtectedRoute({ children, requiredRole }: ProtectedRouteProps) {
-  const { user, isStaff, role, isLoading } = useAuth();
+export function ProtectedRoute({ children }: ProtectedRouteProps) {
+  const { user, isStaff, isLoading } = useAuth();
   const location = useLocation();
 
   if (isLoading) {
@@ -36,20 +35,6 @@ export function ProtectedRoute({ children, requiredRole }: ProtectedRouteProps) 
             Please contact an administrator to get the appropriate role assigned.
           </p>
           <Navigate to="/staff-login" replace />
-        </div>
-      </div>
-    );
-  }
-
-  // Check specific role requirement
-  if (requiredRole && role !== requiredRole && role !== "developer") {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-muted/30 p-4">
-        <div className="text-center max-w-md">
-          <h1 className="text-2xl font-bold text-foreground mb-2">Insufficient Permissions</h1>
-          <p className="text-muted-foreground mb-4">
-            You don't have the required permissions to access this page.
-          </p>
         </div>
       </div>
     );
