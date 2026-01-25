@@ -22,7 +22,7 @@ const statusColors: Record<string, string> = {
 };
 
 export default function Dashboard() {
-  const { user, role } = useAuth();
+  const { user } = useAuth();
   const { data: stats, isLoading: statsLoading } = useDashboardStats();
   const { data: todaysAppointments, isLoading: appointmentsLoading } = useTodaysAppointments();
   const { data: pendingAppointments, isLoading: pendingLoading } = usePendingAppointments();
@@ -194,16 +194,6 @@ export default function Dashboard() {
           </Card>
         </div>
 
-        {/* Role indicator for developer */}
-        {role === "developer" && (
-          <Card className="border-primary/20 bg-primary/5">
-            <CardContent className="pt-6">
-              <p className="text-sm text-primary">
-                <strong>Developer Mode:</strong> You have full access to all features including Settings and Statistics.
-              </p>
-            </CardContent>
-          </Card>
-        )}
       </div>
     </DashboardLayout>
   );
