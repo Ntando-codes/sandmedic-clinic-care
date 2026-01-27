@@ -12,10 +12,21 @@ import SkincareAesthetic from "./pages/SkincareAesthetic";
 import IVDripClinic from "./pages/IVDripClinic";
 import PriceList from "./pages/PriceList";
 import BookAppointment from "./pages/BookAppointment";
+import BookingPage from "./pages/BookingPage";
 import Contact from "./pages/Contact";
 import StaffLogin from "./pages/StaffLogin";
 import Dashboard from "./pages/Dashboard";
 import NotFound from "./pages/NotFound";
+
+// Dashboard pages
+import PatientsPage from "./pages/dashboard/PatientsPage";
+import AppointmentsPage from "./pages/dashboard/AppointmentsPage";
+import MessagesPage from "./pages/dashboard/MessagesPage";
+import ServicesPage from "./pages/dashboard/ServicesPage";
+import DocumentsPage from "./pages/dashboard/DocumentsPage";
+import StatisticsPage from "./pages/dashboard/StatisticsPage";
+import SettingsPage from "./pages/dashboard/SettingsPage";
+import HelpPage from "./pages/dashboard/HelpPage";
 
 const queryClient = new QueryClient();
 
@@ -35,6 +46,7 @@ const App = () => (
             <Route path="/iv-drip-clinic" element={<IVDripClinic />} />
             <Route path="/price-list" element={<PriceList />} />
             <Route path="/book-appointment" element={<BookAppointment />} />
+            <Route path="/booking" element={<BookingPage />} />
             <Route path="/contact" element={<Contact />} />
             
             {/* Staff login */}
@@ -50,10 +62,66 @@ const App = () => (
               }
             />
             <Route
-              path="/dashboard/*"
+              path="/dashboard/patients"
               element={
                 <ProtectedRoute>
-                  <Dashboard />
+                  <PatientsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/appointments"
+              element={
+                <ProtectedRoute>
+                  <AppointmentsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/messages"
+              element={
+                <ProtectedRoute>
+                  <MessagesPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/services"
+              element={
+                <ProtectedRoute>
+                  <ServicesPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/documents"
+              element={
+                <ProtectedRoute>
+                  <DocumentsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/statistics"
+              element={
+                <ProtectedRoute>
+                  <StatisticsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/settings"
+              element={
+                <ProtectedRoute>
+                  <SettingsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/help"
+              element={
+                <ProtectedRoute>
+                  <HelpPage />
                 </ProtectedRoute>
               }
             />
