@@ -82,7 +82,7 @@ export function Navbar() {
 
           {/* Desktop CTA */}
           <div className="hidden xl:block">
-            <Link to="/book-appointment">
+            <Link to="/booking">
               <Button className="bg-accent hover:bg-accent/90 text-accent-foreground uppercase tracking-wider px-6">
                 Book Appointment
               </Button>
@@ -118,7 +118,7 @@ export function Navbar() {
                 </Link>
               ))}
               <div className="pt-4 border-t border-border">
-                <Link to="/book-appointment" onClick={() => setIsOpen(false)}>
+                <Link to="/booking" onClick={() => setIsOpen(false)}>
                   <Button className="w-full bg-accent hover:bg-accent/90 text-accent-foreground text-base py-6 uppercase tracking-wider">
                     Book Appointment
                   </Button>

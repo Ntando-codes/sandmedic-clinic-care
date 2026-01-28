@@ -64,7 +64,36 @@ export function BookingConfirmation({ department, service, date, time }: Booking
 
   const bookingMutation = useMutation({
     mutationFn: async (data: typeof formData) => {
-      // 1. Create or find patient
+      // 1. Generate PDF first
+      const pdfBlob = generateMedicalFormPDF({
+        ...data,
+        service_name: service.name,
+        appointment_date: format(date, "yyyy-MM-dd"),
+        appointment_time: time,
+        department,
+      });
+
+      // 2. Upload PDF to storage
+      const fileName = `medical-forms/${data.phone.replace(/\D/g, "")}_${format(date, "yyyyMMdd")}_${Date.now()}.pdf`;
+      
+      const { error: uploadError } = await supabase.storage
+        .from("sandmedic-storage")
+        .upload(fileName, pdfBlob, {
+          contentType: "application/pdf",
+          upsert: false,
+        });
+
+      let fileUrl: string | null = null;
+      if (!uploadError) {
+        const { data: urlData } = supabase.storage
+          .from("sandmedic-storage")
+          .getPublicUrl(fileName);
+        fileUrl = urlData.publicUrl;
+      } else {
+        console.error("Upload error:", uploadError);
+      }
+
+      // 3. Register patient and create document via edge function
       const patientPayload = {
         first_name: data.first_name,
         last_name: data.last_name,
@@ -86,35 +115,23 @@ export function BookingConfirmation({ department, service, date, time }: Booking
         notes: data.notes || null,
       };
 
-      // Insert patient (public can insert via RLS)
-      const { error: patientError } = await supabase
-        .from("patients")
-        .insert(patientPayload);
+      const documentPayload = fileUrl ? {
+        file_name: `Medical Form - ${data.first_name} ${data.last_name} - ${format(date, "dd MMM yyyy")}`,
+        file_type: "application/pdf",
+        file_url: fileUrl,
+      } : undefined;
 
-      if (patientError) throw patientError;
-
-      // Get the patient ID by phone (since we can't select after insert)
-      // For now, we'll create the appointment without patient_id lookup
-      // The staff will link it manually or we can use a different approach
-
-      // 2. Create appointment
-      // Note: We need to create a temporary patient record first
-      // For simplicity, we'll skip the patient_id link for public bookings
-      // Staff will merge/link records later
-
-      // Generate PDF
-      const pdfBlob = generateMedicalFormPDF({
-        ...data,
-        service_name: service.name,
-        appointment_date: format(date, "yyyy-MM-dd"),
-        appointment_time: time,
-        department,
+      const { data: result, error } = await supabase.functions.invoke("register-patient", {
+        body: {
+          patient: patientPayload,
+          document: documentPayload,
+        },
       });
 
-      // Since public users can't access storage, we'll skip PDF upload
-      // Staff can generate PDFs from the dashboard
+      if (error) throw error;
+      if (result?.error) throw new Error(result.error);
 
-      return { success: true };
+      return { success: true, patient_id: result.patient_id };
     },
     onSuccess: () => {
       setIsSubmitted(true);
