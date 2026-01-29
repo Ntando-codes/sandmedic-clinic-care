@@ -150,7 +150,7 @@ export default function IVDripClinicPage() {
                 </p>
                 <div className="flex items-center justify-between">
                   <span className="text-xl font-bold text-accent">{drip.price}</span>
-                  <Link to="/book-appointment">
+                  <Link to="/booking">
                     <Button size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground">
                       Book
                     </Button>
@@ -191,7 +191,7 @@ export default function IVDripClinicPage() {
           <p className="hero-subtitle">
             Book your session today.
           </p>
-          <Link to="/book-appointment">
+          <Link to="/booking">
             <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-10 py-6 uppercase tracking-wider">
               Book Appointment
             </Button>
