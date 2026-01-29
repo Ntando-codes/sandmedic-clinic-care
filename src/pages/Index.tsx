@@ -27,9 +27,9 @@ export default function HomePage() {
           <p className="hero-subtitle">
             Professional consultations, IV drips, and skincare treatments in a safe, caring environment.
           </p>
-          <Link to="/book-appointment">
+          <Link to="/booking">
             <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground text-lg px-10 py-6 uppercase tracking-wider">
-              Request Appointment
+              Book Appointment
             </Button>
           </Link>
         </div>

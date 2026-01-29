@@ -45,7 +45,7 @@ const App = () => (
             <Route path="/skincare-aesthetic" element={<SkincareAesthetic />} />
             <Route path="/iv-drip-clinic" element={<IVDripClinic />} />
             <Route path="/price-list" element={<PriceList />} />
-            <Route path="/book-appointment" element={<BookAppointment />} />
+            {/* /book-appointment redirects to /booking */}
             <Route path="/booking" element={<BookingPage />} />
             <Route path="/contact" element={<Contact />} />
             
