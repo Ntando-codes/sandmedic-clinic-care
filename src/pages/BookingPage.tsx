@@ -225,8 +225,15 @@ export default function BookingPage() {
         file_url: fileUrl,
       } : undefined;
 
+      const appointmentPayload = {
+        service_name: selectedService.name,
+        department: selectedService.department,
+        appointment_date: format(selectedDate, "yyyy-MM-dd"),
+        appointment_time: selectedTime,
+      };
+
       const { data: result, error } = await supabase.functions.invoke("register-patient", {
-        body: { patient: patientPayload, document: documentPayload },
+        body: { patient: patientPayload, document: documentPayload, appointment: appointmentPayload },
       });
 
       if (error) throw error;

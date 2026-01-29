@@ -4,7 +4,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
+    "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
 interface PatientData {
@@ -32,10 +32,17 @@ interface DocumentData {
   file_url: string;
 }
 
+interface AppointmentData {
+  service_name: string;
+  department: "general" | "skincare" | "iv_drip";
+  appointment_date: string;
+  appointment_time: string;
+}
+
 serve(async (req) => {
   // Handle CORS preflight
   if (req.method === "OPTIONS") {
-    return new Response(null, { headers: corsHeaders });
+    return new Response("ok", { headers: corsHeaders });
   }
 
   try {
@@ -45,53 +52,122 @@ serve(async (req) => {
     // Use service role to bypass RLS for this operation
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
-    const { patient, document } = await req.json() as {
+    const { patient, document, appointment } = await req.json() as {
       patient: PatientData;
       document?: DocumentData;
+      appointment?: AppointmentData;
     };
+
+    console.log("Received registration request:", { 
+      patient: { ...patient, phone: patient.phone?.slice(-4) }, 
+      hasDocument: !!document,
+      hasAppointment: !!appointment 
+    });
 
     // Validate required fields
     if (!patient.first_name || !patient.last_name || !patient.phone) {
+      console.error("Missing required fields");
       return new Response(
         JSON.stringify({ error: "Missing required fields" }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
 
-    // Insert patient and get ID
-    const { data: patientData, error: patientError } = await supabase
+    // Check if patient already exists by phone
+    const { data: existingPatient } = await supabase
       .from("patients")
-      .insert(patient)
       .select("id")
-      .single();
+      .eq("phone", patient.phone)
+      .maybeSingle();
 
-    if (patientError) {
-      console.error("Patient insert error:", patientError);
-      return new Response(
-        JSON.stringify({ error: patientError.message }),
-        { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
+    let patientId: string;
+
+    if (existingPatient) {
+      // Update existing patient
+      patientId = existingPatient.id;
+      console.log("Found existing patient:", patientId);
+      
+      const { error: updateError } = await supabase
+        .from("patients")
+        .update({
+          ...patient,
+          updated_at: new Date().toISOString(),
+        })
+        .eq("id", patientId);
+
+      if (updateError) {
+        console.error("Patient update error:", updateError);
+        return new Response(
+          JSON.stringify({ error: updateError.message }),
+          { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+    } else {
+      // Insert new patient
+      const { data: patientData, error: patientError } = await supabase
+        .from("patients")
+        .insert(patient)
+        .select("id")
+        .single();
+
+      if (patientError) {
+        console.error("Patient insert error:", patientError);
+        return new Response(
+          JSON.stringify({ error: patientError.message }),
+          { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+      patientId = patientData.id;
+      console.log("Created new patient:", patientId);
     }
 
     // If document data provided, create document record linked to patient
-    if (document && patientData?.id) {
+    if (document) {
       const { error: docError } = await supabase
         .from("documents")
         .insert({
           ...document,
-          patient_id: patientData.id,
+          patient_id: patientId,
         });
 
       if (docError) {
         console.error("Document insert error:", docError);
         // Don't fail the whole request, patient was created
+      } else {
+        console.log("Document linked to patient");
+      }
+    }
+
+    // If appointment data provided, create appointment record
+    let appointmentId: string | null = null;
+    if (appointment) {
+      const { data: appointmentData, error: appointmentError } = await supabase
+        .from("appointments")
+        .insert({
+          patient_id: patientId,
+          service_name: appointment.service_name,
+          department: appointment.department,
+          appointment_date: appointment.appointment_date,
+          appointment_time: appointment.appointment_time,
+          status: "booked",
+        })
+        .select("id")
+        .single();
+
+      if (appointmentError) {
+        console.error("Appointment insert error:", appointmentError);
+        // Don't fail the whole request, patient was created
+      } else {
+        appointmentId = appointmentData.id;
+        console.log("Created appointment:", appointmentId);
       }
     }
 
     return new Response(
       JSON.stringify({ 
         success: true, 
-        patient_id: patientData.id 
+        patient_id: patientId,
+        appointment_id: appointmentId,
       }),
       { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
