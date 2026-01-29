@@ -149,7 +149,7 @@ export default function AboutPage() {
           <p className="hero-subtitle">
             Book an appointment with us today.
           </p>
-          <Link to="/book-appointment">
+          <Link to="/booking">
             <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-10 py-6 uppercase tracking-wider">
               Book Appointment
             </Button>

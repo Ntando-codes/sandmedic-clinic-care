@@ -69,7 +69,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/book-appointment" className="text-primary-foreground/80 hover:text-primary-foreground text-sm">
+                <Link to="/booking" className="text-primary-foreground/80 hover:text-primary-foreground text-sm">
                   Book Appointment
                 </Link>
               </li>

@@ -106,7 +106,7 @@ export default function SkincareAestheticPage() {
                 <li>• Body treatments and massage</li>
                 <li>• Cavitation for body contouring</li>
               </ul>
-              <Link to="/book-appointment">
+              <Link to="/booking">
                 <Button className="bg-accent hover:bg-accent/90 text-accent-foreground">
                   Book Treatment
                 </Button>
@@ -195,7 +195,7 @@ export default function SkincareAestheticPage() {
           <p className="hero-subtitle">
             Speak to our team about the best treatment for you.
           </p>
-          <Link to="/book-appointment">
+          <Link to="/booking">
             <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-10 py-6 uppercase tracking-wider">
               Book Appointment
             </Button>
