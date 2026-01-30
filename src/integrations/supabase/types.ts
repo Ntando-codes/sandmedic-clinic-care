@@ -227,81 +227,171 @@ export type Database = {
       }
       patients: {
         Row: {
+          account_holder_email: string | null
+          account_holder_employer: string | null
+          account_holder_home_address: string | null
+          account_holder_home_code: string | null
           account_holder_id: string | null
           account_holder_name: string | null
           account_holder_phone: string | null
+          account_holder_postal_address: string | null
+          account_holder_postal_code: string | null
+          account_holder_tel_business: string | null
+          account_holder_tel_home: string | null
+          account_holder_title: string | null
+          account_holder_work_address: string | null
+          account_holder_work_code: string | null
+          account_number: string | null
           address: string | null
           allergies: string[] | null
           chronic_conditions: string[] | null
           created_at: string | null
           date_of_birth: string | null
           email: string | null
+          emergency_contact_address: string | null
+          emergency_contact_code: string | null
           emergency_contact_name: string | null
           emergency_contact_phone: string | null
           emergency_contact_relationship: string | null
+          emergency_contact_tel_business: string | null
+          emergency_contact_tel_home: string | null
+          family_members: Json | null
           first_name: string
           gender: string | null
+          home_language: string | null
           id: string
           id_number: string | null
           is_archived: boolean | null
           last_name: string
+          marital_status: string | null
+          medical_aid_cell: string | null
+          medical_aid_member_id: string | null
+          medical_aid_member_name: string | null
           medical_aid_name: string | null
           medical_aid_number: string | null
           medical_aid_plan: string | null
+          medical_aid_tel_business: string | null
+          medical_aid_tel_home: string | null
           notes: string | null
+          occupation: string | null
           phone: string
+          referred_by_name: string | null
+          referred_by_tel: string | null
+          tel_business: string | null
+          tel_home: string | null
+          title: string | null
           updated_at: string | null
         }
         Insert: {
+          account_holder_email?: string | null
+          account_holder_employer?: string | null
+          account_holder_home_address?: string | null
+          account_holder_home_code?: string | null
           account_holder_id?: string | null
           account_holder_name?: string | null
           account_holder_phone?: string | null
+          account_holder_postal_address?: string | null
+          account_holder_postal_code?: string | null
+          account_holder_tel_business?: string | null
+          account_holder_tel_home?: string | null
+          account_holder_title?: string | null
+          account_holder_work_address?: string | null
+          account_holder_work_code?: string | null
+          account_number?: string | null
           address?: string | null
           allergies?: string[] | null
           chronic_conditions?: string[] | null
           created_at?: string | null
           date_of_birth?: string | null
           email?: string | null
+          emergency_contact_address?: string | null
+          emergency_contact_code?: string | null
           emergency_contact_name?: string | null
           emergency_contact_phone?: string | null
           emergency_contact_relationship?: string | null
+          emergency_contact_tel_business?: string | null
+          emergency_contact_tel_home?: string | null
+          family_members?: Json | null
           first_name: string
           gender?: string | null
+          home_language?: string | null
           id?: string
           id_number?: string | null
           is_archived?: boolean | null
           last_name: string
+          marital_status?: string | null
+          medical_aid_cell?: string | null
+          medical_aid_member_id?: string | null
+          medical_aid_member_name?: string | null
           medical_aid_name?: string | null
           medical_aid_number?: string | null
           medical_aid_plan?: string | null
+          medical_aid_tel_business?: string | null
+          medical_aid_tel_home?: string | null
           notes?: string | null
+          occupation?: string | null
           phone: string
+          referred_by_name?: string | null
+          referred_by_tel?: string | null
+          tel_business?: string | null
+          tel_home?: string | null
+          title?: string | null
           updated_at?: string | null
         }
         Update: {
+          account_holder_email?: string | null
+          account_holder_employer?: string | null
+          account_holder_home_address?: string | null
+          account_holder_home_code?: string | null
           account_holder_id?: string | null
           account_holder_name?: string | null
           account_holder_phone?: string | null
+          account_holder_postal_address?: string | null
+          account_holder_postal_code?: string | null
+          account_holder_tel_business?: string | null
+          account_holder_tel_home?: string | null
+          account_holder_title?: string | null
+          account_holder_work_address?: string | null
+          account_holder_work_code?: string | null
+          account_number?: string | null
           address?: string | null
           allergies?: string[] | null
           chronic_conditions?: string[] | null
           created_at?: string | null
           date_of_birth?: string | null
           email?: string | null
+          emergency_contact_address?: string | null
+          emergency_contact_code?: string | null
           emergency_contact_name?: string | null
           emergency_contact_phone?: string | null
           emergency_contact_relationship?: string | null
+          emergency_contact_tel_business?: string | null
+          emergency_contact_tel_home?: string | null
+          family_members?: Json | null
           first_name?: string
           gender?: string | null
+          home_language?: string | null
           id?: string
           id_number?: string | null
           is_archived?: boolean | null
           last_name?: string
+          marital_status?: string | null
+          medical_aid_cell?: string | null
+          medical_aid_member_id?: string | null
+          medical_aid_member_name?: string | null
           medical_aid_name?: string | null
           medical_aid_number?: string | null
           medical_aid_plan?: string | null
+          medical_aid_tel_business?: string | null
+          medical_aid_tel_home?: string | null
           notes?: string | null
+          occupation?: string | null
           phone?: string
+          referred_by_name?: string | null
+          referred_by_tel?: string | null
+          tel_business?: string | null
+          tel_home?: string | null
+          title?: string | null
           updated_at?: string | null
         }
         Relationships: []

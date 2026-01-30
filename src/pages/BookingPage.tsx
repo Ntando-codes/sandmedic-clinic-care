@@ -6,22 +6,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Calendar } from "@/components/ui/calendar";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Checkbox } from "@/components/ui/checkbox";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { format, isWeekend, isBefore, startOfDay } from "date-fns";
-import { ArrowRight, ArrowLeft, Clock, DollarSign, CheckCircle, Loader2, Calendar as CalendarIcon } from "lucide-react";
+import { ArrowRight, ArrowLeft, Clock, CheckCircle, Loader2, Calendar as CalendarIcon } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { generateMedicalFormPDF } from "@/lib/pdfGenerator";
+import { BookingMedicalForm, initialMedicalFormData, type MedicalFormData, type FamilyMember } from "@/components/booking/BookingMedicalForm";
 import type { Database } from "@/integrations/supabase/types";
 
 type DepartmentType = Database["public"]["Enums"]["department_type"];
@@ -60,25 +50,10 @@ export default function BookingPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const [formData, setFormData] = useState({
-    first_name: "",
-    last_name: "",
-    phone: "",
-    email: "",
-    id_number: "",
-    date_of_birth: "",
-    gender: "",
-    address: "",
-    medical_aid_name: "",
-    medical_aid_number: "",
-    emergency_contact_name: "",
-    emergency_contact_phone: "",
-    emergency_contact_relationship: "",
-    allergies: "",
-    chronic_conditions: "",
-    notes: "",
-    consent: false,
-  });
+  const [formData, setFormData] = useState<MedicalFormData>(initialMedicalFormData);
+  const [familyMembers, setFamilyMembers] = useState<FamilyMember[]>([
+    { name: "", dateOfBirth: "", allergies: "", other: "" }
+  ]);
 
   // Fetch all active services
   const { data: services, isLoading: servicesLoading } = useQuery({
@@ -147,24 +122,45 @@ export default function BookingPage() {
     }
   };
 
-  const handleReviewBooking = () => {
-    if (!formData.first_name || !formData.last_name || !formData.phone) {
+  const validateForm = (): boolean => {
+    // Mark all fields as touched
+    const touchedData = { ...formData };
+    (Object.keys(touchedData) as Array<keyof MedicalFormData>).forEach(key => {
+      if (key !== 'consent' && typeof touchedData[key] === 'object') {
+        (touchedData[key] as any) = { ...(touchedData[key] as any), touched: true };
+      }
+    });
+    setFormData(touchedData);
+
+    // Check required fields
+    const requiredFields = (Object.entries(touchedData) as Array<[keyof MedicalFormData, any]>)
+      .filter(([key, field]) => key !== 'consent' && field.required && !field.value?.trim());
+
+    if (requiredFields.length > 0) {
       toast({
-        title: "Please fill required fields",
-        description: "First name, last name, and phone are required",
+        title: "Please fill in all required fields",
+        description: "Required fields are highlighted in red.",
         variant: "destructive",
       });
-      return;
+      return false;
     }
+
     if (!formData.consent) {
       toast({
         title: "Consent required",
         description: "Please agree to the terms and conditions",
         variant: "destructive",
       });
-      return;
+      return false;
     }
-    setStep(4);
+
+    return true;
+  };
+
+  const handleReviewBooking = () => {
+    if (validateForm()) {
+      setStep(4);
+    }
   };
 
   const handleSubmit = async () => {
@@ -172,17 +168,71 @@ export default function BookingPage() {
 
     setIsSubmitting(true);
     try {
-      // 1. Generate PDF
-      const pdfBlob = generateMedicalFormPDF({
-        ...formData,
+      // Filter out empty family members
+      const validFamilyMembers = familyMembers.filter(m => m.name.trim());
+
+      // 1. Generate PDF with all form data
+      const pdfData = {
+        first_name: formData.firstNames.value,
+        last_name: formData.surname.value,
+        phone: formData.cell.value,
+        email: formData.email.value,
+        id_number: formData.idNumber.value,
+        date_of_birth: formData.dateOfBirth.value,
+        gender: formData.title.value === "Mr" ? "Male" : ["Mrs", "Miss", "Ms"].includes(formData.title.value) ? "Female" : "",
+        address: formData.respHomeAddress.value,
+        medical_aid_name: formData.medicalAidName.value,
+        medical_aid_number: formData.medicalAidNumber.value,
+        emergency_contact_name: formData.nearestName.value,
+        emergency_contact_phone: formData.nearestCell.value,
+        emergency_contact_relationship: formData.nearestRelationship.value,
+        allergies: validFamilyMembers.map(m => m.allergies).filter(Boolean).join(", "),
+        chronic_conditions: "",
+        notes: formData.referredByName.value ? `Referred by: ${formData.referredByName.value}` : "",
         service_name: selectedService.name,
         appointment_date: format(selectedDate, "yyyy-MM-dd"),
         appointment_time: selectedTime,
         department: selectedService.department,
-      });
+        // Extended fields for PDF
+        title: formData.title.value,
+        occupation: formData.occupation.value,
+        home_language: formData.homeLanguage.value,
+        marital_status: formData.maritalStatus.value,
+        tel_home: formData.telHome.value,
+        tel_business: formData.telBusiness.value,
+        resp_surname: formData.respSurname.value,
+        resp_first_names: formData.respFirstNames.value,
+        resp_title: formData.respTitle.value,
+        resp_id_number: formData.respIdNumber.value,
+        resp_home_address: formData.respHomeAddress.value,
+        resp_home_code: formData.respHomeCode.value,
+        resp_postal_address: formData.respPostalAddress.value,
+        resp_postal_code: formData.respPostalCode.value,
+        resp_employer: formData.respEmployer.value,
+        resp_work_address: formData.respWorkAddress.value,
+        resp_work_code: formData.respWorkCode.value,
+        resp_tel_home: formData.respTelHome.value,
+        resp_tel_business: formData.respTelBusiness.value,
+        resp_cell: formData.respCell.value,
+        resp_email: formData.respEmail.value,
+        member_name: formData.memberName.value,
+        member_id_number: formData.memberIdNumber.value,
+        medical_tel_home: formData.medicalTelHome.value,
+        medical_tel_business: formData.medicalTelBusiness.value,
+        medical_cell: formData.medicalCell.value,
+        nearest_address: formData.nearestAddress.value,
+        nearest_code: formData.nearestCode.value,
+        nearest_tel_home: formData.nearestTelHome.value,
+        nearest_tel_business: formData.nearestTelBusiness.value,
+        referred_by_name: formData.referredByName.value,
+        referred_by_tel: formData.referredByTel.value,
+        family_members: validFamilyMembers,
+      };
+
+      const pdfBlob = generateMedicalFormPDF(pdfData);
 
       // 2. Upload PDF to storage
-      const fileName = `medical-forms/${formData.phone.replace(/\D/g, "")}_${format(selectedDate, "yyyyMMdd")}_${Date.now()}.pdf`;
+      const fileName = `medical-forms/${formData.cell.value.replace(/\D/g, "")}_${format(selectedDate, "yyyyMMdd")}_${Date.now()}.pdf`;
       
       const { error: uploadError } = await supabase.storage
         .from("sandmedic-storage")
@@ -201,26 +251,58 @@ export default function BookingPage() {
 
       // 3. Register patient via edge function
       const patientPayload = {
-        first_name: formData.first_name,
-        last_name: formData.last_name,
-        phone: formData.phone,
-        email: formData.email || null,
-        id_number: formData.id_number || null,
-        date_of_birth: formData.date_of_birth || null,
-        gender: formData.gender || null,
-        address: formData.address || null,
-        medical_aid_name: formData.medical_aid_name || null,
-        medical_aid_number: formData.medical_aid_number || null,
-        emergency_contact_name: formData.emergency_contact_name || null,
-        emergency_contact_phone: formData.emergency_contact_phone || null,
-        emergency_contact_relationship: formData.emergency_contact_relationship || null,
-        allergies: formData.allergies ? formData.allergies.split(",").map((a) => a.trim()) : null,
-        chronic_conditions: formData.chronic_conditions ? formData.chronic_conditions.split(",").map((c) => c.trim()) : null,
-        notes: formData.notes || null,
+        first_name: formData.firstNames.value.trim(),
+        last_name: formData.surname.value.trim(),
+        phone: formData.cell.value.trim(),
+        email: formData.email.value.trim() || null,
+        id_number: formData.idNumber.value.trim() || null,
+        date_of_birth: formData.dateOfBirth.value || null,
+        gender: formData.title.value === "Mr" ? "Male" : ["Mrs", "Miss", "Ms"].includes(formData.title.value) ? "Female" : null,
+        address: formData.respHomeAddress.value.trim() || null,
+        title: formData.title.value || null,
+        occupation: formData.occupation.value.trim() || null,
+        home_language: formData.homeLanguage.value || null,
+        marital_status: formData.maritalStatus.value || null,
+        tel_home: formData.telHome.value.trim() || null,
+        tel_business: formData.telBusiness.value.trim() || null,
+        medical_aid_name: formData.medicalAidName.value.trim() || null,
+        medical_aid_number: formData.medicalAidNumber.value.trim() || null,
+        medical_aid_member_name: formData.memberName.value.trim() || null,
+        medical_aid_member_id: formData.memberIdNumber.value.trim() || null,
+        medical_aid_tel_home: formData.medicalTelHome.value.trim() || null,
+        medical_aid_tel_business: formData.medicalTelBusiness.value.trim() || null,
+        medical_aid_cell: formData.medicalCell.value.trim() || null,
+        emergency_contact_name: formData.nearestName.value.trim() || null,
+        emergency_contact_phone: formData.nearestCell.value.trim() || null,
+        emergency_contact_relationship: formData.nearestRelationship.value.trim() || null,
+        emergency_contact_address: formData.nearestAddress.value.trim() || null,
+        emergency_contact_code: formData.nearestCode.value.trim() || null,
+        emergency_contact_tel_home: formData.nearestTelHome.value.trim() || null,
+        emergency_contact_tel_business: formData.nearestTelBusiness.value.trim() || null,
+        account_holder_name: formData.respFirstNames.value.trim() && formData.respSurname.value.trim() 
+          ? `${formData.respFirstNames.value.trim()} ${formData.respSurname.value.trim()}` 
+          : null,
+        account_holder_id: formData.respIdNumber.value.trim() || null,
+        account_holder_phone: formData.respCell.value.trim() || null,
+        account_holder_title: formData.respTitle.value || null,
+        account_holder_home_address: formData.respHomeAddress.value.trim() || null,
+        account_holder_home_code: formData.respHomeCode.value.trim() || null,
+        account_holder_postal_address: formData.respPostalAddress.value.trim() || null,
+        account_holder_postal_code: formData.respPostalCode.value.trim() || null,
+        account_holder_employer: formData.respEmployer.value.trim() || null,
+        account_holder_work_address: formData.respWorkAddress.value.trim() || null,
+        account_holder_work_code: formData.respWorkCode.value.trim() || null,
+        account_holder_tel_home: formData.respTelHome.value.trim() || null,
+        account_holder_tel_business: formData.respTelBusiness.value.trim() || null,
+        account_holder_email: formData.respEmail.value.trim() || null,
+        referred_by_name: formData.referredByName.value.trim() || null,
+        referred_by_tel: formData.referredByTel.value.trim() || null,
+        family_members: validFamilyMembers.length > 0 ? validFamilyMembers : null,
+        notes: null,
       };
 
       const documentPayload = fileUrl ? {
-        file_name: `Medical Form - ${formData.first_name} ${formData.last_name} - ${format(selectedDate, "dd MMM yyyy")}`,
+        file_name: `Medical Form - ${formData.firstNames.value} ${formData.surname.value} - ${format(selectedDate, "dd MMM yyyy")}`,
         file_type: "application/pdf",
         file_url: fileUrl,
       } : undefined;
@@ -300,7 +382,7 @@ export default function BookingPage() {
                   <p><strong>Department:</strong> {getDepartmentName(selectedService.department)}</p>
                   <p><strong>Date:</strong> {format(selectedDate, "EEEE, MMMM d, yyyy")}</p>
                   <p><strong>Time:</strong> {selectedTime}</p>
-                  <p><strong>Patient:</strong> {formData.first_name} {formData.last_name}</p>
+                  <p><strong>Patient:</strong> {formData.firstNames.value} {formData.surname.value}</p>
                 </div>
                 <Button onClick={() => window.location.href = "/"}>
                   Return to Home
@@ -362,7 +444,7 @@ export default function BookingPage() {
             </Button>
           )}
 
-          {/* Step 1: Service Selection (Department + Service combined) */}
+          {/* Step 1: Service Selection */}
           {step === 1 && (
             <div className="space-y-8">
               <h2 className="font-serif text-2xl text-foreground text-center">
@@ -426,7 +508,7 @@ export default function BookingPage() {
                   {getDepartmentName(selectedService.department)}
                 </Badge>
                 <h2 className="font-serif text-2xl text-foreground mt-2">{selectedService.name}</h2>
-                <p className="text-muted-foreground">{formatPrice(selectedService.price)} • {selectedService.duration_minutes || 30} min</p>
+                <p className="text-muted-foreground">{selectedService.duration_minutes || 30} min</p>
               </div>
 
               <div className="grid gap-6 lg:grid-cols-[350px_1fr]">
@@ -495,7 +577,7 @@ export default function BookingPage() {
 
           {/* Step 3: Medical Form */}
           {step === 3 && selectedService && selectedDate && selectedTime && (
-            <div className="max-w-3xl mx-auto space-y-6">
+            <div className="max-w-4xl mx-auto space-y-6">
               {/* Appointment Summary */}
               <Card className="bg-primary/5 border-primary/20">
                 <CardContent className="py-4">
@@ -516,205 +598,22 @@ export default function BookingPage() {
                 </CardContent>
               </Card>
 
-              <Card>
-                <CardHeader>
-                  <CardTitle>Patient Information</CardTitle>
-                  <CardDescription>Please fill in your details. Fields marked with * are required.</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  {/* Personal Info */}
-                  <div className="space-y-4">
-                    <h3 className="font-medium text-sm text-muted-foreground">Personal Details</h3>
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      <div className="space-y-2">
-                        <Label htmlFor="first_name">First Name *</Label>
-                        <Input
-                          id="first_name"
-                          value={formData.first_name}
-                          onChange={(e) => setFormData((prev) => ({ ...prev, first_name: e.target.value }))}
-                          required
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="last_name">Last Name *</Label>
-                        <Input
-                          id="last_name"
-                          value={formData.last_name}
-                          onChange={(e) => setFormData((prev) => ({ ...prev, last_name: e.target.value }))}
-                          required
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="phone">Phone Number *</Label>
-                        <Input
-                          id="phone"
-                          type="tel"
-                          value={formData.phone}
-                          onChange={(e) => setFormData((prev) => ({ ...prev, phone: e.target.value }))}
-                          required
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="email">Email</Label>
-                        <Input
-                          id="email"
-                          type="email"
-                          value={formData.email}
-                          onChange={(e) => setFormData((prev) => ({ ...prev, email: e.target.value }))}
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="id_number">ID Number</Label>
-                        <Input
-                          id="id_number"
-                          value={formData.id_number}
-                          onChange={(e) => setFormData((prev) => ({ ...prev, id_number: e.target.value }))}
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="date_of_birth">Date of Birth</Label>
-                        <Input
-                          id="date_of_birth"
-                          type="date"
-                          value={formData.date_of_birth}
-                          onChange={(e) => setFormData((prev) => ({ ...prev, date_of_birth: e.target.value }))}
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="gender">Gender</Label>
-                        <Select
-                          value={formData.gender}
-                          onValueChange={(value) => setFormData((prev) => ({ ...prev, gender: value }))}
-                        >
-                          <SelectTrigger>
-                            <SelectValue placeholder="Select gender" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="Male">Male</SelectItem>
-                            <SelectItem value="Female">Female</SelectItem>
-                            <SelectItem value="Other">Other</SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </div>
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="address">Address</Label>
-                      <Textarea
-                        id="address"
-                        value={formData.address}
-                        onChange={(e) => setFormData((prev) => ({ ...prev, address: e.target.value }))}
-                        rows={2}
-                      />
-                    </div>
-                  </div>
+              <div className="text-center">
+                <h2 className="font-serif text-2xl text-foreground">Medical File / Mediese Lêer</h2>
+                <p className="text-sm text-muted-foreground mt-1">Please complete all sections of the medical form</p>
+              </div>
 
-                  {/* Medical Aid */}
-                  <div className="space-y-4">
-                    <h3 className="font-medium text-sm text-muted-foreground">Medical Aid (if applicable)</h3>
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      <div className="space-y-2">
-                        <Label htmlFor="medical_aid_name">Medical Aid Name</Label>
-                        <Input
-                          id="medical_aid_name"
-                          value={formData.medical_aid_name}
-                          onChange={(e) => setFormData((prev) => ({ ...prev, medical_aid_name: e.target.value }))}
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="medical_aid_number">Member Number</Label>
-                        <Input
-                          id="medical_aid_number"
-                          value={formData.medical_aid_number}
-                          onChange={(e) => setFormData((prev) => ({ ...prev, medical_aid_number: e.target.value }))}
-                        />
-                      </div>
-                    </div>
-                  </div>
+              <BookingMedicalForm
+                formData={formData}
+                setFormData={setFormData}
+                familyMembers={familyMembers}
+                setFamilyMembers={setFamilyMembers}
+              />
 
-                  {/* Emergency Contact */}
-                  <div className="space-y-4">
-                    <h3 className="font-medium text-sm text-muted-foreground">Emergency Contact</h3>
-                    <div className="grid gap-4 sm:grid-cols-3">
-                      <div className="space-y-2">
-                        <Label htmlFor="emergency_contact_name">Name</Label>
-                        <Input
-                          id="emergency_contact_name"
-                          value={formData.emergency_contact_name}
-                          onChange={(e) => setFormData((prev) => ({ ...prev, emergency_contact_name: e.target.value }))}
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="emergency_contact_phone">Phone</Label>
-                        <Input
-                          id="emergency_contact_phone"
-                          type="tel"
-                          value={formData.emergency_contact_phone}
-                          onChange={(e) => setFormData((prev) => ({ ...prev, emergency_contact_phone: e.target.value }))}
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="emergency_contact_relationship">Relationship</Label>
-                        <Input
-                          id="emergency_contact_relationship"
-                          value={formData.emergency_contact_relationship}
-                          onChange={(e) => setFormData((prev) => ({ ...prev, emergency_contact_relationship: e.target.value }))}
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Medical History */}
-                  <div className="space-y-4">
-                    <h3 className="font-medium text-sm text-muted-foreground">Medical History</h3>
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      <div className="space-y-2">
-                        <Label htmlFor="allergies">Allergies (comma separated)</Label>
-                        <Input
-                          id="allergies"
-                          value={formData.allergies}
-                          onChange={(e) => setFormData((prev) => ({ ...prev, allergies: e.target.value }))}
-                          placeholder="e.g., Penicillin, Peanuts"
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="chronic_conditions">Chronic Conditions (comma separated)</Label>
-                        <Input
-                          id="chronic_conditions"
-                          value={formData.chronic_conditions}
-                          onChange={(e) => setFormData((prev) => ({ ...prev, chronic_conditions: e.target.value }))}
-                          placeholder="e.g., Diabetes, Hypertension"
-                        />
-                      </div>
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="notes">Additional Notes</Label>
-                      <Textarea
-                        id="notes"
-                        value={formData.notes}
-                        onChange={(e) => setFormData((prev) => ({ ...prev, notes: e.target.value }))}
-                        rows={3}
-                      />
-                    </div>
-                  </div>
-
-                  {/* Consent */}
-                  <div className="flex items-start gap-3 p-4 bg-muted rounded-lg">
-                    <Checkbox
-                      id="consent"
-                      checked={formData.consent}
-                      onCheckedChange={(checked) => setFormData((prev) => ({ ...prev, consent: checked as boolean }))}
-                    />
-                    <label htmlFor="consent" className="text-sm text-muted-foreground">
-                      I consent to the collection and processing of my personal and medical information for the purpose of receiving healthcare services at SandMedic Healthcare.
-                    </label>
-                  </div>
-
-                  <Button onClick={handleReviewBooking} className="w-full">
-                    Review Booking
-                    <ArrowRight className="h-4 w-4 ml-2" />
-                  </Button>
-                </CardContent>
-              </Card>
+              <Button onClick={handleReviewBooking} className="w-full" size="lg">
+                Review Booking
+                <ArrowRight className="h-4 w-4 ml-2" />
+              </Button>
             </div>
           )}
 
@@ -762,24 +661,32 @@ export default function BookingPage() {
                     <div className="grid gap-2 text-sm">
                       <div className="flex justify-between">
                         <span className="text-muted-foreground">Name:</span>
-                        <span>{formData.first_name} {formData.last_name}</span>
+                        <span>{formData.title.value} {formData.firstNames.value} {formData.surname.value}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">ID Number:</span>
+                        <span>{formData.idNumber.value}</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-muted-foreground">Phone:</span>
-                        <span>{formData.phone}</span>
+                        <span>{formData.cell.value}</span>
                       </div>
-                      {formData.email && (
+                      {formData.email.value && (
                         <div className="flex justify-between">
                           <span className="text-muted-foreground">Email:</span>
-                          <span>{formData.email}</span>
+                          <span>{formData.email.value}</span>
                         </div>
                       )}
-                      {formData.medical_aid_name && (
+                      {formData.medicalAidName.value && (
                         <div className="flex justify-between">
                           <span className="text-muted-foreground">Medical Aid:</span>
-                          <span>{formData.medical_aid_name}</span>
+                          <span>{formData.medicalAidName.value}</span>
                         </div>
                       )}
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">Emergency Contact:</span>
+                        <span>{formData.nearestName.value} ({formData.nearestRelationship.value})</span>
+                      </div>
                     </div>
                   </div>
 
