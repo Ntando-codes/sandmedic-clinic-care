@@ -11,19 +11,52 @@ interface PatientData {
   first_name: string;
   last_name: string;
   phone: string;
-  email?: string;
-  id_number?: string;
-  date_of_birth?: string;
-  gender?: string;
-  address?: string;
-  medical_aid_name?: string;
-  medical_aid_number?: string;
-  emergency_contact_name?: string;
-  emergency_contact_phone?: string;
-  emergency_contact_relationship?: string;
-  allergies?: string[];
-  chronic_conditions?: string[];
-  notes?: string;
+  email?: string | null;
+  id_number?: string | null;
+  date_of_birth?: string | null;
+  gender?: string | null;
+  address?: string | null;
+  title?: string | null;
+  occupation?: string | null;
+  home_language?: string | null;
+  marital_status?: string | null;
+  tel_home?: string | null;
+  tel_business?: string | null;
+  account_number?: string | null;
+  medical_aid_name?: string | null;
+  medical_aid_number?: string | null;
+  medical_aid_member_name?: string | null;
+  medical_aid_member_id?: string | null;
+  medical_aid_tel_home?: string | null;
+  medical_aid_tel_business?: string | null;
+  medical_aid_cell?: string | null;
+  emergency_contact_name?: string | null;
+  emergency_contact_phone?: string | null;
+  emergency_contact_relationship?: string | null;
+  emergency_contact_address?: string | null;
+  emergency_contact_code?: string | null;
+  emergency_contact_tel_home?: string | null;
+  emergency_contact_tel_business?: string | null;
+  account_holder_name?: string | null;
+  account_holder_id?: string | null;
+  account_holder_phone?: string | null;
+  account_holder_title?: string | null;
+  account_holder_home_address?: string | null;
+  account_holder_home_code?: string | null;
+  account_holder_postal_address?: string | null;
+  account_holder_postal_code?: string | null;
+  account_holder_employer?: string | null;
+  account_holder_work_address?: string | null;
+  account_holder_work_code?: string | null;
+  account_holder_tel_home?: string | null;
+  account_holder_tel_business?: string | null;
+  account_holder_email?: string | null;
+  referred_by_name?: string | null;
+  referred_by_tel?: string | null;
+  family_members?: any[] | null;
+  allergies?: string[] | null;
+  chronic_conditions?: string[] | null;
+  notes?: string | null;
 }
 
 interface DocumentData {
@@ -59,7 +92,11 @@ serve(async (req) => {
     };
 
     console.log("Received registration request:", { 
-      patient: { ...patient, phone: patient.phone?.slice(-4) }, 
+      patient: { 
+        first_name: patient.first_name,
+        last_name: patient.last_name,
+        phone: patient.phone?.slice(-4) 
+      }, 
       hasDocument: !!document,
       hasAppointment: !!appointment 
     });
@@ -83,7 +120,7 @@ serve(async (req) => {
     let patientId: string;
 
     if (existingPatient) {
-      // Update existing patient
+      // Update existing patient with all fields
       patientId = existingPatient.id;
       console.log("Found existing patient:", patientId);
       
@@ -103,7 +140,7 @@ serve(async (req) => {
         );
       }
     } else {
-      // Insert new patient
+      // Insert new patient with all fields
       const { data: patientData, error: patientError } = await supabase
         .from("patients")
         .insert(patient)
