@@ -1,11 +1,13 @@
+import { forwardRef } from "react";
 import { MessageCircle } from "lucide-react";
 
-export function WhatsAppButton() {
+export const WhatsAppButton = forwardRef<HTMLAnchorElement>(function WhatsAppButton(_, ref) {
   const phoneNumber = "27678184734"; // South Africa format without +
   const message = encodeURIComponent("Hello SandMedic Healthcare, I would like to enquire about your services.");
   
   return (
     <a
+      ref={ref}
       href={`https://wa.me/${phoneNumber}?text=${message}`}
       target="_blank"
       rel="noopener noreferrer"
@@ -15,4 +17,4 @@ export function WhatsAppButton() {
       <MessageCircle className="h-7 w-7 fill-current" />
     </a>
   );
-}
+});
