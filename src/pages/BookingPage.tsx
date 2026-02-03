@@ -231,23 +231,18 @@ export default function BookingPage() {
 
       const pdfBlob = generateMedicalFormPDF(pdfData);
 
-      // 2. Upload PDF to storage
-      const fileName = `medical-forms/${formData.cell.value.replace(/\D/g, "")}_${format(selectedDate, "yyyyMMdd")}_${Date.now()}.pdf`;
-      
-      const { error: uploadError } = await supabase.storage
-        .from("sandmedic-storage")
-        .upload(fileName, pdfBlob, {
-          contentType: "application/pdf",
-          upsert: false,
-        });
+      // 2. Convert PDF blob to base64 for server-side upload
+      const pdfBase64 = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const base64 = (reader.result as string).split(',')[1];
+          resolve(base64);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(pdfBlob);
+      });
 
-      let fileUrl: string | null = null;
-      if (!uploadError) {
-        const { data: urlData } = supabase.storage
-          .from("sandmedic-storage")
-          .getPublicUrl(fileName);
-        fileUrl = urlData.publicUrl;
-      }
+      const fileName = `${formData.cell.value.replace(/\D/g, "")}_${format(selectedDate, "yyyyMMdd")}_${Date.now()}.pdf`;
 
       // 3. Register patient via edge function
       const patientPayload = {
@@ -301,11 +296,11 @@ export default function BookingPage() {
         notes: null,
       };
 
-      const documentPayload = fileUrl ? {
-        file_name: `Medical Form - ${formData.firstNames.value} ${formData.surname.value} - ${format(selectedDate, "dd MMM yyyy")}`,
-        file_type: "application/pdf",
-        file_url: fileUrl,
-      } : undefined;
+      // Send PDF to edge function for server-side upload
+      const pdfUploadPayload = {
+        file_name: fileName,
+        pdf_base64: pdfBase64,
+      };
 
       const appointmentPayload = {
         service_name: selectedService.name,
@@ -315,7 +310,7 @@ export default function BookingPage() {
       };
 
       const { data: result, error } = await supabase.functions.invoke("register-patient", {
-        body: { patient: patientPayload, document: documentPayload, appointment: appointmentPayload },
+        body: { patient: patientPayload, pdf_upload: pdfUploadPayload, appointment: appointmentPayload },
       });
 
       if (error) throw error;

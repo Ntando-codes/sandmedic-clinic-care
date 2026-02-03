@@ -8,13 +8,11 @@ const corsHeaders = {
 };
 
 // Simple in-memory rate limiter (resets on function cold start)
-// For production, consider using Upstash Redis for distributed rate limiting
 const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
 const MAX_REQUESTS_PER_WINDOW = 10; // Max 10 registrations per IP per 15 minutes
 
 function getClientIP(req: Request): string {
-  // Try various headers for client IP
   const forwardedFor = req.headers.get("x-forwarded-for");
   if (forwardedFor) {
     return forwardedFor.split(",")[0].trim();
@@ -23,7 +21,6 @@ function getClientIP(req: Request): string {
   if (realIP) {
     return realIP;
   }
-  // Fallback to a generic identifier if no IP headers
   return "unknown";
 }
 
@@ -32,7 +29,6 @@ function checkRateLimit(clientIP: string): { allowed: boolean; retryAfter?: numb
   const record = rateLimitMap.get(clientIP);
 
   if (!record || now > record.resetTime) {
-    // Reset or create new record
     rateLimitMap.set(clientIP, { count: 1, resetTime: now + RATE_LIMIT_WINDOW_MS });
     return { allowed: true };
   }
@@ -46,7 +42,6 @@ function checkRateLimit(clientIP: string): { allowed: boolean; retryAfter?: numb
   return { allowed: true };
 }
 
-// Clean up old entries periodically (simple garbage collection)
 function cleanupRateLimitMap() {
   const now = Date.now();
   for (const [ip, record] of rateLimitMap.entries()) {
@@ -114,6 +109,11 @@ interface DocumentData {
   file_url: string;
 }
 
+interface PdfUploadData {
+  file_name: string;
+  pdf_base64: string;
+}
+
 interface AppointmentData {
   service_name: string;
   department: "general" | "skincare" | "iv_drip";
@@ -121,21 +121,18 @@ interface AppointmentData {
   appointment_time: string;
 }
 
-// Input validation helpers
 function sanitizeString(value: string | null | undefined, maxLength: number = 255): string | null {
   if (!value) return null;
-  // Remove potentially dangerous characters and trim
   return value.toString().trim().slice(0, maxLength);
 }
 
 function validatePhone(phone: string): boolean {
-  // Allow only digits, spaces, +, -, and parentheses
   const phoneRegex = /^[\d\s\+\-\(\)]{7,20}$/;
   return phoneRegex.test(phone);
 }
 
 function validateEmail(email: string | null | undefined): boolean {
-  if (!email) return true; // Email is optional
+  if (!email) return true;
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   return emailRegex.test(email);
 }
@@ -144,17 +141,24 @@ function validateDepartment(dept: string): boolean {
   return ["general", "skincare", "iv_drip"].includes(dept);
 }
 
+// Helper to decode base64 to Uint8Array
+function base64ToUint8Array(base64: string): Uint8Array {
+  const binaryString = atob(base64);
+  const bytes = new Uint8Array(binaryString.length);
+  for (let i = 0; i < binaryString.length; i++) {
+    bytes[i] = binaryString.charCodeAt(i);
+  }
+  return bytes;
+}
+
 serve(async (req) => {
-  // Handle CORS preflight
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
   }
 
-  // Periodic cleanup of rate limit map
   cleanupRateLimitMap();
 
   try {
-    // Check rate limit
     const clientIP = getClientIP(req);
     const rateLimitResult = checkRateLimit(clientIP);
     
@@ -178,17 +182,15 @@ serve(async (req) => {
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-
-    // Use service role to bypass RLS for this operation
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
-    const { patient, document, appointment } = await req.json() as {
+    const { patient, document, pdf_upload, appointment } = await req.json() as {
       patient: PatientData;
       document?: DocumentData;
+      pdf_upload?: PdfUploadData;
       appointment?: AppointmentData;
     };
 
-    // Sanitize and validate input
     const sanitizedPatient = {
       ...patient,
       first_name: sanitizeString(patient.first_name, 100),
@@ -200,11 +202,11 @@ serve(async (req) => {
     console.log("Received registration request:", { 
       hasPatient: !!sanitizedPatient.first_name,
       hasDocument: !!document,
+      hasPdfUpload: !!pdf_upload,
       hasAppointment: !!appointment,
       timestamp: new Date().toISOString()
     });
 
-    // Validate required fields
     if (!sanitizedPatient.first_name || !sanitizedPatient.last_name || !sanitizedPatient.phone) {
       console.error("Missing required fields");
       return new Response(
@@ -213,7 +215,6 @@ serve(async (req) => {
       );
     }
 
-    // Validate phone format
     if (!validatePhone(sanitizedPatient.phone)) {
       return new Response(
         JSON.stringify({ error: "Invalid phone number format" }),
@@ -221,7 +222,6 @@ serve(async (req) => {
       );
     }
 
-    // Validate email if provided
     if (!validateEmail(sanitizedPatient.email)) {
       return new Response(
         JSON.stringify({ error: "Invalid email format" }),
@@ -229,7 +229,6 @@ serve(async (req) => {
       );
     }
 
-    // Validate appointment department if provided
     if (appointment && !validateDepartment(appointment.department)) {
       return new Response(
         JSON.stringify({ error: "Invalid department" }),
@@ -237,7 +236,41 @@ serve(async (req) => {
       );
     }
 
-    // Check if patient already exists by phone
+    // Handle PDF upload if provided (server-side upload using service role)
+    let uploadedFileUrl: string | null = null;
+    if (pdf_upload && pdf_upload.pdf_base64 && pdf_upload.file_name) {
+      try {
+        // Validate base64 size (max 5MB after decoding)
+        const estimatedSize = (pdf_upload.pdf_base64.length * 3) / 4;
+        if (estimatedSize > 5 * 1024 * 1024) {
+          console.warn("PDF file too large, skipping upload");
+        } else {
+          const pdfBytes = base64ToUint8Array(pdf_upload.pdf_base64);
+          const filePath = `medical-forms/${pdf_upload.file_name}`;
+          
+          const { error: uploadError } = await supabase.storage
+            .from("sandmedic-storage")
+            .upload(filePath, pdfBytes, {
+              contentType: "application/pdf",
+              upsert: false,
+            });
+
+          if (uploadError) {
+            console.error("Storage upload error:", { code: uploadError.message });
+          } else {
+            const { data: urlData } = supabase.storage
+              .from("sandmedic-storage")
+              .getPublicUrl(filePath);
+            uploadedFileUrl = urlData.publicUrl;
+            console.log("PDF uploaded successfully");
+          }
+        }
+      } catch (uploadErr) {
+        console.error("PDF upload processing error");
+        // Continue without the file - don't fail the registration
+      }
+    }
+
     const { data: existingPatient } = await supabase
       .from("patients")
       .select("id")
@@ -247,7 +280,6 @@ serve(async (req) => {
     let patientId: string;
 
     if (existingPatient) {
-      // Update existing patient with all fields
       patientId = existingPatient.id;
       console.log("Found existing patient, updating");
       
@@ -267,7 +299,6 @@ serve(async (req) => {
         );
       }
     } else {
-      // Insert new patient with all fields
       const { data: patientData, error: patientError } = await supabase
         .from("patients")
         .insert(sanitizedPatient)
@@ -285,8 +316,25 @@ serve(async (req) => {
       console.log("Created new patient record");
     }
 
-    // If document data provided, create document record linked to patient
-    if (document) {
+    // If we uploaded a file, create document record
+    if (uploadedFileUrl && pdf_upload) {
+      const { error: docError } = await supabase
+        .from("documents")
+        .insert({
+          file_name: `Medical Form - ${sanitizedPatient.first_name} ${sanitizedPatient.last_name}`,
+          file_type: "application/pdf",
+          file_url: uploadedFileUrl,
+          patient_id: patientId,
+        });
+
+      if (docError) {
+        console.error("Document insert error:", { code: docError.code });
+      } else {
+        console.log("Document record created");
+      }
+    }
+    // Legacy: If document data provided directly (with URL already)
+    else if (document) {
       const { error: docError } = await supabase
         .from("documents")
         .insert({
@@ -296,13 +344,11 @@ serve(async (req) => {
 
       if (docError) {
         console.error("Document insert error:", { code: docError.code });
-        // Don't fail the whole request, patient was created
       } else {
         console.log("Document linked to patient");
       }
     }
 
-    // If appointment data provided, create appointment record
     let appointmentId: string | null = null;
     if (appointment) {
       const { data: appointmentData, error: appointmentError } = await supabase
@@ -320,7 +366,6 @@ serve(async (req) => {
 
       if (appointmentError) {
         console.error("Appointment insert error:", { code: appointmentError.code });
-        // Don't fail the whole request, patient was created
       } else {
         appointmentId = appointmentData.id;
         console.log("Created appointment");
@@ -332,6 +377,7 @@ serve(async (req) => {
         success: true, 
         patient_id: patientId,
         appointment_id: appointmentId,
+        file_uploaded: !!uploadedFileUrl,
       }),
       { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
