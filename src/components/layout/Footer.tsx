@@ -1,9 +1,10 @@
+import { forwardRef } from "react";
 import { Link } from "react-router-dom";
 import { Phone, Mail, Facebook, Instagram } from "lucide-react";
 
-export function Footer() {
+export const Footer = forwardRef<HTMLElement>(function Footer(_, ref) {
   return (
-    <footer className="bg-primary text-primary-foreground">
+    <footer ref={ref} className="bg-primary text-primary-foreground">
       <div className="medical-container py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
           {/* About */}
@@ -118,4 +119,4 @@ export function Footer() {
       </div>
     </footer>
   );
-}
+});
