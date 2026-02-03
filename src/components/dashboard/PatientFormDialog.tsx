@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/select";
 import { Loader2 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+import { getUserFriendlyError, logErrorForDebugging } from "@/lib/errorMessages";
 import type { Tables } from "@/integrations/supabase/types";
 
 type Patient = Tables<"patients">;
@@ -127,9 +128,10 @@ export function PatientFormDialog({ open, onOpenChange, patient }: PatientFormDi
       onOpenChange(false);
     },
     onError: (error) => {
+      logErrorForDebugging("PatientFormDialog.save", error);
       toast({
         title: "Error saving patient",
-        description: error.message,
+        description: getUserFriendlyError(error),
         variant: "destructive",
       });
     },

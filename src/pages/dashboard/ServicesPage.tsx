@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/select";
 import { Plus, Edit, Loader2, Clock, DollarSign } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+import { getUserFriendlyError, logErrorForDebugging } from "@/lib/errorMessages";
 import { ServiceFormDialog } from "@/components/dashboard/ServiceFormDialog";
 import type { Tables, Database } from "@/integrations/supabase/types";
 
@@ -75,9 +76,10 @@ export default function ServicesPage() {
       toast({ title: "Service updated" });
     },
     onError: (error) => {
+      logErrorForDebugging("ServicesPage.toggleActive", error);
       toast({
         title: "Error updating service",
-        description: error.message,
+        description: getUserFriendlyError(error),
         variant: "destructive",
       });
     },

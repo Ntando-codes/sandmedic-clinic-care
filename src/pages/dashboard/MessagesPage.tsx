@@ -10,6 +10,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Search, Send, Loader2, MessageSquare, Bot, User } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+import { getUserFriendlyError, logErrorForDebugging } from "@/lib/errorMessages";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 
@@ -128,9 +129,10 @@ export default function MessagesPage() {
       queryClient.invalidateQueries({ queryKey: ["conversations-list"] });
     },
     onError: (error) => {
+      logErrorForDebugging("MessagesPage.sendMessage", error);
       toast({
         title: "Failed to send message",
-        description: error.message,
+        description: getUserFriendlyError(error),
         variant: "destructive",
       });
     },
