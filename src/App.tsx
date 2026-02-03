@@ -17,6 +17,8 @@ import Contact from "./pages/Contact";
 import StaffLogin from "./pages/StaffLogin";
 import Dashboard from "./pages/Dashboard";
 import NotFound from "./pages/NotFound";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsOfService from "./pages/TermsOfService";
 
 // Dashboard pages
 import PatientsPage from "./pages/dashboard/PatientsPage";
@@ -48,6 +50,8 @@ const App = () => (
             {/* /book-appointment redirects to /booking */}
             <Route path="/booking" element={<BookingPage />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="/terms-of-service" element={<TermsOfService />} />
             
             {/* Staff login */}
             <Route path="/staff-login" element={<StaffLogin />} />

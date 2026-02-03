@@ -73,6 +73,16 @@ export function Footer() {
                   Book Appointment
                 </Link>
               </li>
+              <li>
+                <Link to="/privacy-policy" className="text-primary-foreground/80 hover:text-primary-foreground text-sm">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link to="/terms-of-service" className="text-primary-foreground/80 hover:text-primary-foreground text-sm">
+                  Terms of Service
+                </Link>
+              </li>
             </ul>
           </div>
 
