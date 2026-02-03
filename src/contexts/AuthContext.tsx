@@ -76,6 +76,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => subscription.unsubscribe();
   }, []);
 
+  // Periodic role revalidation to detect role revocation
+  // Runs every 5 minutes while user is authenticated
+  useEffect(() => {
+    if (!user) return;
+
+    const revalidateRole = async () => {
+      const newRole = await fetchUserRole(user.id);
+      if (newRole !== role) {
+        setRole(newRole);
+        // If role was revoked (newRole is null but user was previously staff), force sign out
+        if (!newRole && role !== null) {
+          console.log("Role revoked, signing out user");
+          await signOut();
+        }
+      }
+    };
+
+    const interval = setInterval(revalidateRole, 5 * 60 * 1000); // Every 5 minutes
+    
+    return () => clearInterval(interval);
+  }, [user, role]);
+
   const signIn = async (email: string, password: string) => {
     try {
       const { error } = await supabase.auth.signInWithPassword({
