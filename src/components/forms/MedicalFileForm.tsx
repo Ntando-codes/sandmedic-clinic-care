@@ -206,7 +206,7 @@ export function MedicalFileForm() {
     setIsSubmitting(true);
     
     try {
-      // Prepare patient data for database
+      // Prepare patient data for the secure edge function
       const patientData = {
         first_name: formData.firstNames.value.trim(),
         last_name: formData.surname.value.trim(),
@@ -230,20 +230,71 @@ export function MedicalFileForm() {
         notes: formData.referredByName.value.trim() 
           ? `Referred by: ${formData.referredByName.value.trim()} (${formData.referredByTel.value.trim() || "No phone"})` 
           : null,
+        // Additional fields for the extended patient schema
+        title: formData.title.value || null,
+        occupation: formData.occupation.value.trim() || null,
+        home_language: formData.homeLanguage.value || null,
+        marital_status: formData.maritalStatus.value || null,
+        tel_home: formData.telHome.value.trim() || null,
+        tel_business: formData.telBusiness.value.trim() || null,
+        account_holder_title: formData.respTitle.value || null,
+        account_holder_home_address: formData.respHomeAddress.value.trim() || null,
+        account_holder_home_code: formData.respHomeCode.value.trim() || null,
+        account_holder_postal_address: formData.respPostalAddress.value.trim() || null,
+        account_holder_postal_code: formData.respPostalCode.value.trim() || null,
+        account_holder_employer: formData.respEmployer.value.trim() || null,
+        account_holder_work_address: formData.respWorkAddress.value.trim() || null,
+        account_holder_work_code: formData.respWorkCode.value.trim() || null,
+        account_holder_tel_home: formData.respTelHome.value.trim() || null,
+        account_holder_tel_business: formData.respTelBusiness.value.trim() || null,
+        account_holder_email: formData.respEmail.value.trim() || null,
+        medical_aid_member_name: formData.memberName.value.trim() || null,
+        medical_aid_member_id: formData.memberIdNumber.value.trim() || null,
+        medical_aid_tel_home: formData.medicalTelHome.value.trim() || null,
+        medical_aid_tel_business: formData.medicalTelBusiness.value.trim() || null,
+        medical_aid_cell: formData.medicalCell.value.trim() || null,
+        emergency_contact_address: formData.nearestAddress.value.trim() || null,
+        emergency_contact_code: formData.nearestCode.value.trim() || null,
+        emergency_contact_tel_home: formData.nearestTelHome.value.trim() || null,
+        emergency_contact_tel_business: formData.nearestTelBusiness.value.trim() || null,
+        referred_by_name: formData.referredByName.value.trim() || null,
+        referred_by_tel: formData.referredByTel.value.trim() || null,
+        family_members: familyMembers.filter(m => m.name.trim()).length > 0 
+          ? familyMembers.filter(m => m.name.trim()) 
+          : null,
       };
 
-      // IMPORTANT: do not request the inserted row back.
-      // Non-staff users are not allowed to SELECT from patients, so using `.select()`
-      // would fail even if INSERT is allowed by RLS.
-      const { error } = await supabase
-        .from("patients")
-        .insert(patientData);
+      // Use the secure edge function instead of direct database access
+      // This ensures rate limiting and server-side validation are applied
+      const { data, error } = await supabase.functions.invoke("register-patient", {
+        body: {
+          patient: patientData,
+          // No appointment or PDF for this form - just patient registration
+        },
+      });
 
       if (error) {
         console.error("Error saving patient:", error);
         toast({
           title: "Submission Failed",
-          description: error.message || "There was an error saving your information. Please try again.",
+          description: "There was an error saving your information. Please try again.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      if (data?.error) {
+        console.error("Edge function error:", data.error);
+        // Map specific error codes to user-friendly messages
+        let userMessage = "There was an error saving your information. Please try again.";
+        if (data.error.includes("rate limit")) {
+          userMessage = "Too many requests. Please wait a few minutes and try again.";
+        } else if (data.error.includes("phone")) {
+          userMessage = "Please provide a valid phone number.";
+        }
+        toast({
+          title: "Submission Failed",
+          description: userMessage,
           variant: "destructive",
         });
         return;
