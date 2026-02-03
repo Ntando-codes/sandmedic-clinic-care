@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/table";
 import { Plus, Loader2, Clock, Check, X, UserCheck, AlertCircle } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+import { getUserFriendlyError, logErrorForDebugging } from "@/lib/errorMessages";
 import { format } from "date-fns";
 import { AppointmentFormDialog } from "@/components/dashboard/AppointmentFormDialog";
 import type { Database } from "@/integrations/supabase/types";
@@ -136,9 +137,10 @@ export default function AppointmentsPage() {
       toast({ title: "Appointment status updated" });
     },
     onError: (error) => {
+      logErrorForDebugging("AppointmentsPage.updateStatus", error);
       toast({
         title: "Error updating appointment",
-        description: error.message,
+        description: getUserFriendlyError(error),
         variant: "destructive",
       });
     },

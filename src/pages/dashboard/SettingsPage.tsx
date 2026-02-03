@@ -12,6 +12,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
 import { Loader2, Building2, Bell, Shield } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+import { getUserFriendlyError, logErrorForDebugging } from "@/lib/errorMessages";
 
 interface ClinicSettings {
   clinic_name: string;
@@ -97,9 +98,10 @@ export default function SettingsPage() {
       toast({ title: "Settings saved successfully" });
     },
     onError: (error) => {
+      logErrorForDebugging("SettingsPage.save", error);
       toast({
         title: "Error saving settings",
-        description: error.message,
+        description: getUserFriendlyError(error),
         variant: "destructive",
       });
     },

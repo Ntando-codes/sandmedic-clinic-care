@@ -35,6 +35,7 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Search, Eye, Download, Trash2, Loader2, FileText, File, User, Phone, Mail, Calendar, MapPin, Heart, Users } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+import { getUserFriendlyError, logErrorForDebugging } from "@/lib/errorMessages";
 import { format } from "date-fns";
 
 interface DocumentWithPatient {
@@ -220,9 +221,10 @@ export default function DocumentsPage() {
       setDocumentToDelete(null);
     },
     onError: (error) => {
+      logErrorForDebugging("DocumentsPage.delete", error);
       toast({
         title: "Error deleting document",
-        description: error.message,
+        description: getUserFriendlyError(error),
         variant: "destructive",
       });
     },
