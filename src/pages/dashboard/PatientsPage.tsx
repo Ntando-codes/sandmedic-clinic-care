@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
   Table,
@@ -14,18 +14,12 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { Search, Plus, Eye, Edit, Archive, Loader2, Phone, Mail, AlertTriangle } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { format } from "date-fns";
 import { PatientFormDialog } from "@/components/dashboard/PatientFormDialog";
 import { PatientDetailDialog } from "@/components/dashboard/PatientDetailDialog";
+import { useAuditLog } from "@/hooks/useAuditLog";
 import type { Tables } from "@/integrations/supabase/types";
 
 type Patient = Tables<"patients">;
@@ -38,6 +32,7 @@ export default function PatientsPage() {
   const [editingPatient, setEditingPatient] = useState<Patient | null>(null);
 
   const queryClient = useQueryClient();
+  const { logEvent } = useAuditLog();
 
   // Sanitize search query to prevent ILIKE pattern injection and DoS
   const sanitizeSearchQuery = (query: string): string => {
@@ -94,11 +89,25 @@ export default function PatientsPage() {
   const handleViewPatient = (patient: Patient) => {
     setSelectedPatient(patient);
     setIsDetailOpen(true);
+    // Log patient record access
+    logEvent({
+      action: "view_patient",
+      tableName: "patients",
+      recordId: patient.id,
+      details: { patient_name: `${patient.first_name} ${patient.last_name}` },
+    });
   };
 
   const handleEditPatient = (patient: Patient) => {
     setEditingPatient(patient);
     setIsFormOpen(true);
+    // Log patient edit access
+    logEvent({
+      action: "edit_patient",
+      tableName: "patients",
+      recordId: patient.id,
+      details: { patient_name: `${patient.first_name} ${patient.last_name}` },
+    });
   };
 
   const handleAddNew = () => {
