@@ -39,6 +39,13 @@ export default function PatientsPage() {
 
   const queryClient = useQueryClient();
 
+  // Sanitize search query to prevent ILIKE pattern injection and DoS
+  const sanitizeSearchQuery = (query: string): string => {
+    // Remove special ILIKE characters: %, _, and PostgREST filter separators: ,, .
+    // Limit to 100 characters to prevent expensive queries
+    return query.replace(/[%_,\\.]/g, '').trim().slice(0, 100);
+  };
+
   const { data: patients, isLoading } = useQuery({
     queryKey: ["patients", searchQuery],
     queryFn: async () => {
@@ -49,9 +56,12 @@ export default function PatientsPage() {
         .order("created_at", { ascending: false });
 
       if (searchQuery) {
-        query = query.or(
-          `first_name.ilike.%${searchQuery}%,last_name.ilike.%${searchQuery}%,phone.ilike.%${searchQuery}%,email.ilike.%${searchQuery}%`
-        );
+        const sanitized = sanitizeSearchQuery(searchQuery);
+        if (sanitized) {
+          query = query.or(
+            `first_name.ilike.%${sanitized}%,last_name.ilike.%${sanitized}%,phone.ilike.%${sanitized}%,email.ilike.%${sanitized}%`
+          );
+        }
       }
 
       const { data, error } = await query.limit(100);
