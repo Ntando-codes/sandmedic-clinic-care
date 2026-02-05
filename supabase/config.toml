@@ -1,1 +1,7 @@
 project_id = "wsdvbhthyayjjddnkyrf"
+
+[functions.booking-webhook]
+verify_jwt = false
+
+[functions.register-patient]
+verify_jwt = false
