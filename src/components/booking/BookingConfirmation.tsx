@@ -124,6 +124,26 @@ export function BookingConfirmation({ department, service, date, time }: Booking
       if (error) throw error;
       if (result?.error) throw new Error(result.error);
 
+      // Send booking notification to webhook for n8n
+      await supabase.functions.invoke("booking-webhook", {
+        body: {
+          patient: {
+            first_name: data.first_name,
+            last_name: data.last_name,
+            phone: data.phone,
+            email: data.email || null,
+          },
+          appointment: {
+            service_name: service.name,
+            department,
+            date: format(date, "yyyy-MM-dd"),
+            time,
+            price: service.price,
+          },
+          submitted_at: new Date().toISOString(),
+        },
+      });
+
       return { success: true, patient_id: result.patient_id };
     },
     onSuccess: () => {
