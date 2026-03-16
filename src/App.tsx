@@ -81,14 +81,6 @@ const App = () => (
               }
             />
             <Route
-              path="/dashboard/messages"
-              element={
-                <ProtectedRoute>
-                  <MessagesPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
               path="/dashboard/services"
               element={
                 <ProtectedRoute>
