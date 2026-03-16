@@ -23,7 +23,6 @@ import TermsOfService from "./pages/TermsOfService";
 // Dashboard pages
 import PatientsPage from "./pages/dashboard/PatientsPage";
 import AppointmentsPage from "./pages/dashboard/AppointmentsPage";
-import MessagesPage from "./pages/dashboard/MessagesPage";
 import ServicesPage from "./pages/dashboard/ServicesPage";
 import DocumentsPage from "./pages/dashboard/DocumentsPage";
 import StatisticsPage from "./pages/dashboard/StatisticsPage";
