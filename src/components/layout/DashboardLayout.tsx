@@ -35,7 +35,6 @@ const navItems = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { label: "Patients", href: "/dashboard/patients", icon: Users },
   { label: "Appointments", href: "/dashboard/appointments", icon: Calendar },
-  { label: "Messages", href: "/dashboard/messages", icon: MessageSquare },
   { label: "Services", href: "/dashboard/services", icon: Stethoscope },
   { label: "Documents", href: "/dashboard/documents", icon: FileText },
   { label: "Statistics", href: "/dashboard/statistics", icon: BarChart3 },
